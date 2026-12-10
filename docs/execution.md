@@ -52,7 +52,7 @@ interpolated for the rest.
 Banking77 accounts for 8.4 h. The EmbeddingGemma share was extrapolated from GTE, since that encoder has not been measured yet.
 To redo the estimate: `scripts/calibrate.sh`. Avoid other workloads during a run and do not run two copies: time is one of the results.
 
-To run on free cloud CPUs, see [kaggle/README.md](../kaggle/README.md).
+On Kaggle's free CPUs, expect about twice that time; see [kaggle/README.md](../kaggle/README.md).
 
 ## Tests
 

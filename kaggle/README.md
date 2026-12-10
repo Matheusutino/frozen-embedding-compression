@@ -3,7 +3,8 @@
 Runs the benchmark in a private, CPU-only Kaggle notebook. `run_experiment.py` clones the repository, installs the `uv.lock`
 environment, downloads data and checkpoints, runs, verifies and saves the state to `/kaggle/working/`.
 
-> **Status:** validated in a local container that mimics Kaggle. The remote run has not been done yet.
+> **Status:** validated on Kaggle on 2026-12-10. The integration test completed all 22 conditions in 11 min (peak RAM 3.0 GB), and
+> a second session restored its state from a private Dataset and recomputed nothing. Secrets have not been exercised remotely.
 
 ## 1. Initial setup
 
@@ -96,5 +97,6 @@ Tokens reach only the process that needs them, through environment variables. Th
 
 - CPUs, RAM and disk are detected within the container limits. Extraction uses one thread per physical core.
 - Reducers and classifier always use 1 thread, as in the protocol.
-- The full benchmark was estimated at about 26 h on an i5-13420H. Expect **three sessions or more**.
+- The session had 4 logical CPUs (2 physical cores, Xeon 2.20 GHz) and 32 GB of RAM, and ran about twice as slow as the
+  i5-13420H used for the cost estimate. Expect roughly 50 h for the full benchmark, that is, **about five sessions**.
 - Sessions may land on different CPUs. To analyze timings, compare only records with the same `cpu` value.

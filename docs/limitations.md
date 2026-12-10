@@ -22,9 +22,12 @@ information. The grid was kept; `C_at_grid_edge` flags the affected cases. Full 
 ## 2. UMAP is sensitive to minimal numerical differences
 
 Re-extracting the embeddings with a different number of threads changes their values by up to 3×10⁻⁷. That moved UMAP's Macro-F1
-by up to 1.1 pp on one fold, enough to reverse the order of compression levels. With the same embeddings on the same machine,
-results are identical. Use a single embedding cache for the whole study, and do not interpret differences of about 1 pp between
-UMAP conditions on a single fold.
+by up to 1.1 pp on one fold, enough to reverse the order of compression levels. Running the same pilot on a Kaggle Xeon, with
+embeddings extracted there, moved it by up to 2.2 pp and changed the selected C from 0.1 to 10. Among the other 16 conditions only
+PLS at 75% changed, by 0.5 pp. With the same embeddings on the same machine, results are identical.
+
+Use a single embedding cache and a single machine type for the whole study, and do not interpret differences of about 2 pp
+between UMAP conditions on a single fold.
 
 ## 3. PLS exhausts the supervised signal when there are few classes
 
@@ -62,4 +65,3 @@ better separated than those it will see at test time. This is a property of the 
 
 - **EmbeddingGemma:** gated checkpoint, not yet downloaded or tested. The configured dimensionality, token limit and prompt come
   from its documentation. The first load checks the dimensionality and the limit, and fails on a mismatch.
-- **Kaggle:** the integration was validated in a local container. Remote execution depends on credentials (see [kaggle/](../kaggle/README.md)).
