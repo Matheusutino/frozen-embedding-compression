@@ -1,0 +1,63 @@
+{
+  "source": {
+    "repo": "amazon-science/amazon-multilingual-counterfactual-dataset",
+    "revision": "3cc7de48bd8a1e8814dabe18697098f685e00d9e",
+    "files": [
+      {
+        "split": "train",
+        "file": "data/EN_train.tsv",
+        "rows": 4018,
+        "sha256": "fa1d3db89f133725011f022e1e0bb9ba147b0e9b8b38e15f832ad6192070f7d1"
+      },
+      {
+        "split": "validation",
+        "file": "data/EN_valid.tsv",
+        "rows": 335,
+        "sha256": "47c981cd724394a45c091998ba9fb553ea5c9159aae228b5009ac32a1e51d6be"
+      },
+      {
+        "split": "test",
+        "file": "data/EN_test.tsv",
+        "rows": 670,
+        "sha256": "ca0bbbc8d32e795526b21eba31c6b400e81c192f4d756bafa95c7b71375893d5"
+      }
+    ],
+    "dataset": "amazon_counterfactual",
+    "expected_rows": 5023,
+    "observed_rows": 5023,
+    "group_column": null,
+    "fingerprint": "709526eb3efb80c7"
+  },
+  "stats": {
+    "n_original": 5023,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 0,
+    "n_removed": 0,
+    "n_final": 5023,
+    "n_classes": 2,
+    "min_class_size": 954,
+    "max_class_size": 4069,
+    "imbalance_ratio": 4.265199161425577
+  },
+  "class_distribution": [
+    {
+      "dataset": "amazon_counterfactual",
+      "label": 0,
+      "label_name": "not-counterfactual",
+      "n_before": 4069,
+      "n_after": 4069
+    },
+    {
+      "dataset": "amazon_counterfactual",
+      "label": 1,
+      "label_name": "counterfactual",
+      "n_before": 954,
+      "n_after": 954
+    }
+  ],
+  "conflicts": []
+}

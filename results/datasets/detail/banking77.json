@@ -1,0 +1,582 @@
+{
+  "source": {
+    "repo": "PolyAI/banking77",
+    "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+    "files": [
+      {
+        "split": "train",
+        "file": "data/train-00000-of-00001.parquet",
+        "rows": 10003,
+        "sha256": "8dc89b87a188509c42cce5a086e8f7c1ff4a225bdd9ae3f23e6cdfa5806e363a"
+      },
+      {
+        "split": "test",
+        "file": "data/test-00000-of-00001.parquet",
+        "rows": 3080,
+        "sha256": "1f40f777c33f0edfa6c530ff84fe2878db6490838c12d22d036f626948905341"
+      }
+    ],
+    "dataset": "banking77",
+    "expected_rows": 13083,
+    "observed_rows": 13083,
+    "group_column": null,
+    "fingerprint": "31ef6449517da4d2"
+  },
+  "stats": {
+    "n_original": 13083,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 12,
+    "n_removed": 12,
+    "n_final": 13071,
+    "n_classes": 77,
+    "min_class_size": 75,
+    "max_class_size": 227,
+    "imbalance_ratio": 3.026666666666667
+  },
+  "class_distribution": [
+    {
+      "dataset": "banking77",
+      "label": 0,
+      "label_name": "activate_my_card",
+      "n_before": 199,
+      "n_after": 199
+    },
+    {
+      "dataset": "banking77",
+      "label": 1,
+      "label_name": "age_limit",
+      "n_before": 150,
+      "n_after": 150
+    },
+    {
+      "dataset": "banking77",
+      "label": 2,
+      "label_name": "apple_pay_or_google_pay",
+      "n_before": 166,
+      "n_after": 166
+    },
+    {
+      "dataset": "banking77",
+      "label": 3,
+      "label_name": "atm_support",
+      "n_before": 127,
+      "n_after": 124
+    },
+    {
+      "dataset": "banking77",
+      "label": 4,
+      "label_name": "automatic_top_up",
+      "n_before": 167,
+      "n_after": 167
+    },
+    {
+      "dataset": "banking77",
+      "label": 5,
+      "label_name": "balance_not_updated_after_bank_transfer",
+      "n_before": 211,
+      "n_after": 211
+    },
+    {
+      "dataset": "banking77",
+      "label": 6,
+      "label_name": "balance_not_updated_after_cheque_or_cash_deposit",
+      "n_before": 221,
+      "n_after": 221
+    },
+    {
+      "dataset": "banking77",
+      "label": 7,
+      "label_name": "beneficiary_not_allowed",
+      "n_before": 196,
+      "n_after": 196
+    },
+    {
+      "dataset": "banking77",
+      "label": 8,
+      "label_name": "cancel_transfer",
+      "n_before": 197,
+      "n_after": 197
+    },
+    {
+      "dataset": "banking77",
+      "label": 9,
+      "label_name": "card_about_to_expire",
+      "n_before": 169,
+      "n_after": 169
+    },
+    {
+      "dataset": "banking77",
+      "label": 10,
+      "label_name": "card_acceptance",
+      "n_before": 99,
+      "n_after": 97
+    },
+    {
+      "dataset": "banking77",
+      "label": 11,
+      "label_name": "card_arrival",
+      "n_before": 193,
+      "n_after": 193
+    },
+    {
+      "dataset": "banking77",
+      "label": 12,
+      "label_name": "card_delivery_estimate",
+      "n_before": 152,
+      "n_after": 152
+    },
+    {
+      "dataset": "banking77",
+      "label": 13,
+      "label_name": "card_linking",
+      "n_before": 179,
+      "n_after": 179
+    },
+    {
+      "dataset": "banking77",
+      "label": 14,
+      "label_name": "card_not_working",
+      "n_before": 152,
+      "n_after": 151
+    },
+    {
+      "dataset": "banking77",
+      "label": 15,
+      "label_name": "card_payment_fee_charged",
+      "n_before": 227,
+      "n_after": 227
+    },
+    {
+      "dataset": "banking77",
+      "label": 16,
+      "label_name": "card_payment_not_recognised",
+      "n_before": 208,
+      "n_after": 208
+    },
+    {
+      "dataset": "banking77",
+      "label": 17,
+      "label_name": "card_payment_wrong_exchange_rate",
+      "n_before": 207,
+      "n_after": 207
+    },
+    {
+      "dataset": "banking77",
+      "label": 18,
+      "label_name": "card_swallowed",
+      "n_before": 101,
+      "n_after": 101
+    },
+    {
+      "dataset": "banking77",
+      "label": 19,
+      "label_name": "cash_withdrawal_charge",
+      "n_before": 217,
+      "n_after": 217
+    },
+    {
+      "dataset": "banking77",
+      "label": 20,
+      "label_name": "cash_withdrawal_not_recognised",
+      "n_before": 200,
+      "n_after": 200
+    },
+    {
+      "dataset": "banking77",
+      "label": 21,
+      "label_name": "change_pin",
+      "n_before": 162,
+      "n_after": 160
+    },
+    {
+      "dataset": "banking77",
+      "label": 22,
+      "label_name": "compromised_card",
+      "n_before": 126,
+      "n_after": 125
+    },
+    {
+      "dataset": "banking77",
+      "label": 23,
+      "label_name": "contactless_not_working",
+      "n_before": 75,
+      "n_after": 75
+    },
+    {
+      "dataset": "banking77",
+      "label": 24,
+      "label_name": "country_support",
+      "n_before": 169,
+      "n_after": 168
+    },
+    {
+      "dataset": "banking77",
+      "label": 25,
+      "label_name": "declined_card_payment",
+      "n_before": 193,
+      "n_after": 193
+    },
+    {
+      "dataset": "banking77",
+      "label": 26,
+      "label_name": "declined_cash_withdrawal",
+      "n_before": 213,
+      "n_after": 213
+    },
+    {
+      "dataset": "banking77",
+      "label": 27,
+      "label_name": "declined_transfer",
+      "n_before": 173,
+      "n_after": 173
+    },
+    {
+      "dataset": "banking77",
+      "label": 28,
+      "label_name": "direct_debit_payment_not_recognised",
+      "n_before": 222,
+      "n_after": 222
+    },
+    {
+      "dataset": "banking77",
+      "label": 29,
+      "label_name": "disposable_card_limits",
+      "n_before": 161,
+      "n_after": 161
+    },
+    {
+      "dataset": "banking77",
+      "label": 30,
+      "label_name": "edit_personal_details",
+      "n_before": 161,
+      "n_after": 161
+    },
+    {
+      "dataset": "banking77",
+      "label": 31,
+      "label_name": "exchange_charge",
+      "n_before": 161,
+      "n_after": 161
+    },
+    {
+      "dataset": "banking77",
+      "label": 32,
+      "label_name": "exchange_rate",
+      "n_before": 152,
+      "n_after": 152
+    },
+    {
+      "dataset": "banking77",
+      "label": 33,
+      "label_name": "exchange_via_app",
+      "n_before": 158,
+      "n_after": 158
+    },
+    {
+      "dataset": "banking77",
+      "label": 34,
+      "label_name": "extra_charge_on_statement",
+      "n_before": 206,
+      "n_after": 206
+    },
+    {
+      "dataset": "banking77",
+      "label": 35,
+      "label_name": "failed_transfer",
+      "n_before": 177,
+      "n_after": 177
+    },
+    {
+      "dataset": "banking77",
+      "label": 36,
+      "label_name": "fiat_currency_support",
+      "n_before": 166,
+      "n_after": 166
+    },
+    {
+      "dataset": "banking77",
+      "label": 37,
+      "label_name": "get_disposable_virtual_card",
+      "n_before": 137,
+      "n_after": 137
+    },
+    {
+      "dataset": "banking77",
+      "label": 38,
+      "label_name": "get_physical_card",
+      "n_before": 146,
+      "n_after": 146
+    },
+    {
+      "dataset": "banking77",
+      "label": 39,
+      "label_name": "getting_spare_card",
+      "n_before": 169,
+      "n_after": 169
+    },
+    {
+      "dataset": "banking77",
+      "label": 40,
+      "label_name": "getting_virtual_card",
+      "n_before": 138,
+      "n_after": 138
+    },
+    {
+      "dataset": "banking77",
+      "label": 41,
+      "label_name": "lost_or_stolen_card",
+      "n_before": 122,
+      "n_after": 122
+    },
+    {
+      "dataset": "banking77",
+      "label": 42,
+      "label_name": "lost_or_stolen_phone",
+      "n_before": 161,
+      "n_after": 161
+    },
+    {
+      "dataset": "banking77",
+      "label": 43,
+      "label_name": "order_physical_card",
+      "n_before": 160,
+      "n_after": 160
+    },
+    {
+      "dataset": "banking77",
+      "label": 44,
+      "label_name": "passcode_forgotten",
+      "n_before": 145,
+      "n_after": 145
+    },
+    {
+      "dataset": "banking77",
+      "label": 45,
+      "label_name": "pending_card_payment",
+      "n_before": 199,
+      "n_after": 199
+    },
+    {
+      "dataset": "banking77",
+      "label": 46,
+      "label_name": "pending_cash_withdrawal",
+      "n_before": 183,
+      "n_after": 183
+    },
+    {
+      "dataset": "banking77",
+      "label": 47,
+      "label_name": "pending_top_up",
+      "n_before": 189,
+      "n_after": 189
+    },
+    {
+      "dataset": "banking77",
+      "label": 48,
+      "label_name": "pending_transfer",
+      "n_before": 188,
+      "n_after": 188
+    },
+    {
+      "dataset": "banking77",
+      "label": 49,
+      "label_name": "pin_blocked",
+      "n_before": 155,
+      "n_after": 153
+    },
+    {
+      "dataset": "banking77",
+      "label": 50,
+      "label_name": "receiving_money",
+      "n_before": 135,
+      "n_after": 135
+    },
+    {
+      "dataset": "banking77",
+      "label": 51,
+      "label_name": "Refund_not_showing_up",
+      "n_before": 202,
+      "n_after": 202
+    },
+    {
+      "dataset": "banking77",
+      "label": 52,
+      "label_name": "request_refund",
+      "n_before": 209,
+      "n_after": 209
+    },
+    {
+      "dataset": "banking77",
+      "label": 53,
+      "label_name": "reverted_card_payment?",
+      "n_before": 201,
+      "n_after": 201
+    },
+    {
+      "dataset": "banking77",
+      "label": 54,
+      "label_name": "supported_cards_and_currencies",
+      "n_before": 169,
+      "n_after": 169
+    },
+    {
+      "dataset": "banking77",
+      "label": 55,
+      "label_name": "terminate_account",
+      "n_before": 148,
+      "n_after": 148
+    },
+    {
+      "dataset": "banking77",
+      "label": 56,
+      "label_name": "top_up_by_bank_transfer_charge",
+      "n_before": 151,
+      "n_after": 151
+    },
+    {
+      "dataset": "banking77",
+      "label": 57,
+      "label_name": "top_up_by_card_charge",
+      "n_before": 154,
+      "n_after": 154
+    },
+    {
+      "dataset": "banking77",
+      "label": 58,
+      "label_name": "top_up_by_cash_or_cheque",
+      "n_before": 154,
+      "n_after": 154
+    },
+    {
+      "dataset": "banking77",
+      "label": 59,
+      "label_name": "top_up_failed",
+      "n_before": 185,
+      "n_after": 185
+    },
+    {
+      "dataset": "banking77",
+      "label": 60,
+      "label_name": "top_up_limits",
+      "n_before": 137,
+      "n_after": 137
+    },
+    {
+      "dataset": "banking77",
+      "label": 61,
+      "label_name": "top_up_reverted",
+      "n_before": 186,
+      "n_after": 186
+    },
+    {
+      "dataset": "banking77",
+      "label": 62,
+      "label_name": "topping_up_by_card",
+      "n_before": 143,
+      "n_after": 143
+    },
+    {
+      "dataset": "banking77",
+      "label": 63,
+      "label_name": "transaction_charged_twice",
+      "n_before": 215,
+      "n_after": 215
+    },
+    {
+      "dataset": "banking77",
+      "label": 64,
+      "label_name": "transfer_fee_charged",
+      "n_before": 212,
+      "n_after": 212
+    },
+    {
+      "dataset": "banking77",
+      "label": 65,
+      "label_name": "transfer_into_account",
+      "n_before": 153,
+      "n_after": 153
+    },
+    {
+      "dataset": "banking77",
+      "label": 66,
+      "label_name": "transfer_not_received_by_recipient",
+      "n_before": 211,
+      "n_after": 211
+    },
+    {
+      "dataset": "banking77",
+      "label": 67,
+      "label_name": "transfer_timing",
+      "n_before": 168,
+      "n_after": 168
+    },
+    {
+      "dataset": "banking77",
+      "label": 68,
+      "label_name": "unable_to_verify_identity",
+      "n_before": 142,
+      "n_after": 142
+    },
+    {
+      "dataset": "banking77",
+      "label": 69,
+      "label_name": "verify_my_identity",
+      "n_before": 144,
+      "n_after": 144
+    },
+    {
+      "dataset": "banking77",
+      "label": 70,
+      "label_name": "verify_source_of_funds",
+      "n_before": 153,
+      "n_after": 153
+    },
+    {
+      "dataset": "banking77",
+      "label": 71,
+      "label_name": "verify_top_up",
+      "n_before": 166,
+      "n_after": 166
+    },
+    {
+      "dataset": "banking77",
+      "label": 72,
+      "label_name": "virtual_card_not_working",
+      "n_before": 81,
+      "n_after": 81
+    },
+    {
+      "dataset": "banking77",
+      "label": 73,
+      "label_name": "visa_or_mastercard",
+      "n_before": 175,
+      "n_after": 175
+    },
+    {
+      "dataset": "banking77",
+      "label": 74,
+      "label_name": "why_verify_identity",
+      "n_before": 161,
+      "n_after": 161
+    },
+    {
+      "dataset": "banking77",
+      "label": 75,
+      "label_name": "wrong_amount_of_cash_received",
+      "n_before": 220,
+      "n_after": 220
+    },
+    {
+      "dataset": "banking77",
+      "label": 76,
+      "label_name": "wrong_exchange_rate_for_cash_withdrawal",
+      "n_before": 203,
+      "n_after": 203
+    }
+  ],
+  "conflicts": []
+}

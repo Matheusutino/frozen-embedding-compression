@@ -1,0 +1,51 @@
+{
+  "source": {
+    "repo": "ucirvine/sms_spam",
+    "revision": "cae486f927c250fe1d4a5b55f11357964ed1646c",
+    "files": [
+      {
+        "split": "train",
+        "file": "plain_text/train-00000-of-00001.parquet",
+        "rows": 5574,
+        "sha256": "6e5518e4a49cb2de8af9c89a38b742825cdddbb55942701fc2237d4364288abd"
+      }
+    ],
+    "dataset": "sms_spam",
+    "expected_rows": 5574,
+    "observed_rows": 5574,
+    "group_column": null,
+    "fingerprint": "d1711f9f230dc227"
+  },
+  "stats": {
+    "n_original": 5574,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 414,
+    "n_removed": 414,
+    "n_final": 5160,
+    "n_classes": 2,
+    "min_class_size": 642,
+    "max_class_size": 4518,
+    "imbalance_ratio": 7.037383177570093
+  },
+  "class_distribution": [
+    {
+      "dataset": "sms_spam",
+      "label": 0,
+      "label_name": "ham",
+      "n_before": 4827,
+      "n_after": 4518
+    },
+    {
+      "dataset": "sms_spam",
+      "label": 1,
+      "label_name": "spam",
+      "n_before": 747,
+      "n_after": 642
+    }
+  ],
+  "conflicts": []
+}

@@ -1,0 +1,63 @@
+{
+  "source": {
+    "repo": "cardiffnlp/tweet_eval",
+    "revision": "b3a375baf0f409c77e6bc7aa35102b7b3534f8be",
+    "files": [
+      {
+        "split": "train",
+        "file": "irony/train-00000-of-00001.parquet",
+        "rows": 2862,
+        "sha256": "541de8c14f53024660fa5ae1534489b51106c5f4905da294e47ded7e09d73ad0"
+      },
+      {
+        "split": "validation",
+        "file": "irony/validation-00000-of-00001.parquet",
+        "rows": 955,
+        "sha256": "2ac02a5943b02808f1998dfacba7fce89033be6b3e4bbb465a26faafabf21191"
+      },
+      {
+        "split": "test",
+        "file": "irony/test-00000-of-00001.parquet",
+        "rows": 784,
+        "sha256": "d6bcf4eae70637cacc9239773684a37cbfa3ef98fde5f173355651afee477862"
+      }
+    ],
+    "dataset": "tweet_eval_irony",
+    "expected_rows": 4601,
+    "observed_rows": 4601,
+    "group_column": null,
+    "fingerprint": "e1526945452a7708"
+  },
+  "stats": {
+    "n_original": 4601,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 0,
+    "n_removed": 0,
+    "n_final": 4601,
+    "n_classes": 2,
+    "min_class_size": 2212,
+    "max_class_size": 2389,
+    "imbalance_ratio": 1.0800180831826403
+  },
+  "class_distribution": [
+    {
+      "dataset": "tweet_eval_irony",
+      "label": 0,
+      "label_name": "non_irony",
+      "n_before": 2389,
+      "n_after": 2389
+    },
+    {
+      "dataset": "tweet_eval_irony",
+      "label": 1,
+      "label_name": "irony",
+      "n_before": 2212,
+      "n_after": 2212
+    }
+  ],
+  "conflicts": []
+}

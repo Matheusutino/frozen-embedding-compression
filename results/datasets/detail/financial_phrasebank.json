@@ -1,0 +1,71 @@
+{
+  "source": {
+    "repo": "takala/financial_phrasebank",
+    "revision": "8d3fe0c36d5feec6b3cc5e455b0fcb4820fb9964",
+    "files": [
+      {
+        "split": "all",
+        "file": "data/FinancialPhraseBank-v1.0.zip",
+        "rows": 4846,
+        "sha256": "0e1a06c4900fdae46091d031068601e3773ba067c7cecb5b0da1dcba5ce989a6"
+      }
+    ],
+    "dataset": "financial_phrasebank",
+    "expected_rows": 4846,
+    "observed_rows": 4846,
+    "group_column": null,
+    "fingerprint": "6d395c8fd1ae2589"
+  },
+  "stats": {
+    "n_original": 4846,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 4,
+    "n_duplicates_removed": 6,
+    "n_removed": 10,
+    "n_final": 4836,
+    "n_classes": 3,
+    "min_class_size": 604,
+    "max_class_size": 2871,
+    "imbalance_ratio": 4.753311258278146
+  },
+  "class_distribution": [
+    {
+      "dataset": "financial_phrasebank",
+      "label": 0,
+      "label_name": "negative",
+      "n_before": 604,
+      "n_after": 604
+    },
+    {
+      "dataset": "financial_phrasebank",
+      "label": 1,
+      "label_name": "neutral",
+      "n_before": 2879,
+      "n_after": 2871
+    },
+    {
+      "dataset": "financial_phrasebank",
+      "label": 2,
+      "label_name": "positive",
+      "n_before": 1363,
+      "n_after": 1361
+    }
+  ],
+  "conflicts": [
+    {
+      "dataset": "financial_phrasebank",
+      "n_occurrences": 2,
+      "labels": "neutral|positive",
+      "example_ids": "all-78|all-79"
+    },
+    {
+      "dataset": "financial_phrasebank",
+      "n_occurrences": 2,
+      "labels": "neutral|positive",
+      "example_ids": "all-788|all-789"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "source": {
+    "repo": "SetFit/TREC-QC",
+    "revision": "0a34640b3cac3affef6f0abdfb81e3d0ecffcf92",
+    "files": [
+      {
+        "split": "train",
+        "file": "train.jsonl",
+        "rows": 5452,
+        "sha256": "2ccf359da160a8e461c4d85cc4b20aafe5defc3175489fc4f93e9ede20f0f215"
+      },
+      {
+        "split": "test",
+        "file": "test.jsonl",
+        "rows": 500,
+        "sha256": "fafc3f4576ccfb08a8d8e95a3a93041ebf61deaa8a020e26963617f171bdc6e6"
+      }
+    ],
+    "dataset": "trec",
+    "expected_rows": 5952,
+    "observed_rows": 5952,
+    "group_column": null,
+    "fingerprint": "78fcd07f09219b26"
+  },
+  "stats": {
+    "n_original": 5952,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 81,
+    "n_removed": 81,
+    "n_final": 5871,
+    "n_classes": 6,
+    "min_class_size": 93,
+    "max_class_size": 1339,
+    "imbalance_ratio": 14.397849462365592
+  },
+  "class_distribution": [
+    {
+      "dataset": "trec",
+      "label": 0,
+      "label_name": "ABBR",
+      "n_before": 95,
+      "n_after": 93
+    },
+    {
+      "dataset": "trec",
+      "label": 1,
+      "label_name": "DESC",
+      "n_before": 1300,
+      "n_after": 1286
+    },
+    {
+      "dataset": "trec",
+      "label": 2,
+      "label_name": "ENTY",
+      "n_before": 1344,
+      "n_after": 1339
+    },
+    {
+      "dataset": "trec",
+      "label": 3,
+      "label_name": "HUM",
+      "n_before": 1288,
+      "n_after": 1280
+    },
+    {
+      "dataset": "trec",
+      "label": 4,
+      "label_name": "LOC",
+      "n_before": 916,
+      "n_after": 904
+    },
+    {
+      "dataset": "trec",
+      "label": 5,
+      "label_name": "NUM",
+      "n_before": 1009,
+      "n_after": 969
+    }
+  ],
+  "conflicts": []
+}

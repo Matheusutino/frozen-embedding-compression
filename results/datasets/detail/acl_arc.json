@@ -1,0 +1,254 @@
+{
+  "source": {
+    "repo": "kejian/ACL-ARC",
+    "revision": "182a5e400d3e4b9af4ec5c7e5d3aed6f45ee821a",
+    "files": [
+      {
+        "split": "train",
+        "file": "data/train-00000-of-00001-b563a0381b52aea7.parquet",
+        "rows": 1688,
+        "sha256": "27578e72ef2f4376bbfd9047f3b35ea13bab7ff9b732c39e4268ad2fa08ed635"
+      },
+      {
+        "split": "validation",
+        "file": "data/validation-00000-of-00001-f53aff490c2008d5.parquet",
+        "rows": 114,
+        "sha256": "4154f77e0f23c7f8698a9d819ece123007501e903c8386cf4806b66f5767be0c"
+      },
+      {
+        "split": "test",
+        "file": "data/test-00000-of-00001-b805010d00091d47.parquet",
+        "rows": 139,
+        "sha256": "fd0136a6bbd74113ad6b0d2be8bbfcd4e376d285f251244781c5f783ff5e7c8d"
+      }
+    ],
+    "dataset": "acl_arc",
+    "expected_rows": 1941,
+    "observed_rows": 1941,
+    "group_column": "citing_paper_id",
+    "fingerprint": "185e59a6173032d6"
+  },
+  "stats": {
+    "n_original": 1941,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 67,
+    "n_duplicates_removed": 477,
+    "n_removed": 544,
+    "n_final": 1397,
+    "n_classes": 6,
+    "min_class_size": 52,
+    "max_class_size": 641,
+    "imbalance_ratio": 12.326923076923077
+  },
+  "class_distribution": [
+    {
+      "dataset": "acl_arc",
+      "label": 0,
+      "label_name": "Background",
+      "n_before": 997,
+      "n_after": 641
+    },
+    {
+      "dataset": "acl_arc",
+      "label": 1,
+      "label_name": "Uses",
+      "n_before": 364,
+      "n_after": 318
+    },
+    {
+      "dataset": "acl_arc",
+      "label": 2,
+      "label_name": "CompareOrContrast",
+      "n_before": 351,
+      "n_after": 256
+    },
+    {
+      "dataset": "acl_arc",
+      "label": 3,
+      "label_name": "Motivation",
+      "n_before": 88,
+      "n_after": 68
+    },
+    {
+      "dataset": "acl_arc",
+      "label": 4,
+      "label_name": "Extends",
+      "n_before": 72,
+      "n_after": 62
+    },
+    {
+      "dataset": "acl_arc",
+      "label": 5,
+      "label_name": "Future",
+      "n_before": 69,
+      "n_after": 52
+    }
+  ],
+  "conflicts": [
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-1142|train-1670"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-825|train-1120"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Motivation",
+      "example_ids": "train-828|test-108"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Extends",
+      "example_ids": "train-299|train-1448"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "validation-112|test-45"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Motivation",
+      "example_ids": "train-475|train-1462"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-706|train-1355"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Uses",
+      "example_ids": "train-244|train-1019"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Future|Uses",
+      "example_ids": "train-781|test-4"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Uses",
+      "example_ids": "train-1107|train-1390"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 3,
+      "labels": "Background|Extends",
+      "example_ids": "train-729|train-1235|train-1644"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 7,
+      "labels": "Background|Uses",
+      "example_ids": "train-27|train-748|train-837|train-1098|train-1284|train-1386|test-136"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Extends",
+      "example_ids": "train-112|train-560"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 3,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-972|train-1204|train-1479"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 3,
+      "labels": "Background|Uses",
+      "example_ids": "train-449|train-638|train-1227"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-16|train-1296"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Uses",
+      "example_ids": "train-1287|test-66"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Future",
+      "example_ids": "train-886|train-998"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 3,
+      "labels": "Extends|Uses",
+      "example_ids": "train-634|train-1008|validation-73"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 5,
+      "labels": "Background|Motivation",
+      "example_ids": "train-61|train-538|train-684|train-1329|validation-96"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "CompareOrContrast|Uses",
+      "example_ids": "train-1035|train-1533"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Uses",
+      "example_ids": "train-629|train-842"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 3,
+      "labels": "Background|CompareOrContrast",
+      "example_ids": "train-137|train-1508|train-1576"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Extends",
+      "example_ids": "train-946|train-1542"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Motivation|Uses",
+      "example_ids": "train-699|test-15"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "CompareOrContrast|Uses",
+      "example_ids": "train-1198|validation-103"
+    },
+    {
+      "dataset": "acl_arc",
+      "n_occurrences": 2,
+      "labels": "Background|Uses",
+      "example_ids": "train-1321|test-101"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+# Running on Kaggle
+
+Runs the benchmark in a private, CPU-only Kaggle notebook. `run_experiment.py` clones the repository, installs the `uv.lock`
+environment, downloads data and checkpoints, runs, verifies and saves the state to `/kaggle/working/`.
+
+> **Status:** validated in a local container that mimics Kaggle. The remote run has not been done yet.
+
+## 1. Initial setup
+
+1. **A phone-verified Kaggle account**, at <https://www.kaggle.com/settings>. Without it, notebooks have no internet access.
+2. **A GitHub repository.** Public is the simplest option, since it needs no Secrets.
+3. **CLI login**, in a terminal:
+
+   ```bash
+   alias kaggle='uvx --with six kaggle'   # CLI 2.2.5 does not declare its "six" dependency
+   kaggle auth login
+   ```
+
+   Alternative: generate a token at <https://www.kaggle.com/settings/api> and save it to `~/.kaggle/access_token` (`chmod 600`).
+4. **Your username:** replace `YOUR_KAGGLE_USERNAME` in `kernel-metadata.json`. If you work from a fork, also change
+   `SETTINGS["repo"]` in `run_experiment.py`.
+
+## 2. Commands
+
+From the repository root, with `K=YOUR_KAGGLE_USERNAME/frozen-embedding-compression`:
+
+```bash
+kaggle kernels push -p kaggle                  # upload and start
+kaggle kernels status $K                       # check the status
+kaggle kernels logs -f $K                      # follow the log
+kaggle kernels output $K -p kaggle_output -o   # download the results
+```
+
+The CLI uploads only `run_experiment.py`. The benchmark code comes from GitHub: **push your commit first**.
+
+## 3. What to run
+
+Edit `SETTINGS` before `push`. The default is the integration test: Climate Detection, Granite, 22 conditions, first fold.
+
+| Field | Meaning |
+|---|---|
+| `ref` | branch, tag or full SHA (40 characters) |
+| `datasets`, `encoders`, `methods`, `ratios`, `folds` | lists; `None` selects everything |
+| `max_hours` | stops before the 12 h session limit and saves the state |
+| `verify` | runs the tests and fails if any check does not pass |
+| `github_secret`, `hf_secret` | names of Kaggle Secrets, never their values |
+
+## 4. Outputs
+
+| File | Contents |
+|---|---|
+| `fec_storage.tar` | complete state: processed data, embeddings, splits, metrics and predictions per condition |
+| `results/` | tables, statistics, splits, predictions and logs, ready to read |
+| `conditions.csv` | Macro-F1, accuracy, delta and time of each condition |
+| `run_metadata.json` | commit, machine, checks, stage durations and peak RAM |
+| `logs/kaggle.log` | full log |
+
+The run succeeded if `outcome` is `complete` and every entry in `checks` is `true`. `incomplete` means time ran out: resume it.
+`failed` ends the notebook with an error, but the state is still saved.
+
+## 5. Resuming
+
+Kaggle's disk does not persist between sessions. The script looks for `fec_storage.tar` in `/kaggle/input/`, restores the state and
+computes only what is missing. To provide it through a private Dataset:
+
+```bash
+mkdir -p kaggle_state && cp kaggle_output/fec_storage.tar kaggle_state/
+cat > kaggle_state/dataset-metadata.json <<EOF
+{"title": "Frozen Embedding State", "id": "YOUR_KAGGLE_USERNAME/frozen-embedding-state", "licenses": [{"name": "other"}]}
+EOF
+kaggle datasets create -p kaggle_state              # first time (private by default)
+kaggle datasets version -p kaggle_state -m "session 2"   # afterwards
+```
+
+Then set `"dataset_sources": ["YOUR_KAGGLE_USERNAME/frozen-embedding-state"]` in `kernel-metadata.json` and `push` again.
+Another option is to point `"kernel_sources"` to an earlier notebook.
+
+Keep the Dataset private: it contains texts from the original datasets, which are subject to their own licenses.
+
+## 6. Credentials
+
+| Credential | When | How |
+|---|---|---|
+| Kaggle | always | CLI login (step 1) |
+| GitHub | only if the repository is private | fine-grained token with read access to *Contents* on that repository |
+| Hugging Face | only for `embeddinggemma` | read token, with the model license accepted |
+
+To use Secrets, create them in the notebook editor under **Add-ons > Secrets**, attach them to this notebook and put their names in
+`SETTINGS`. There are reports that notebooks pushed through the CLI lose this attachment. If the script says a Secret is not
+available, open the notebook on the website, attach the Secret and use **Save Version > Save & Run All**.
+
+Tokens reach only the process that needs them, through environment variables. They never appear in the URL, the arguments or
+`.git/config`, and they are replaced by `***` in every log.
+
+## 7. Resources
+
+- CPUs, RAM and disk are detected within the container limits. Extraction uses one thread per physical core.
+- Reducers and classifier always use 1 thread, as in the protocol.
+- The full benchmark was estimated at about 26 h on an i5-13420H. Expect **three sessions or more**.
+- Sessions may land on different CPUs. To analyze timings, compare only records with the same `cpu` value.

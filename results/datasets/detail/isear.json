@@ -1,0 +1,219 @@
+{
+  "source": {
+    "repo": "savalera/isear-from-original",
+    "revision": "9741e2c3fc20757958c9b67ce61aa09016be6cd8",
+    "files": [
+      {
+        "split": "train",
+        "file": "original/train-00000-of-00001.parquet",
+        "rows": 6132,
+        "sha256": "8ea6b298dd5cadafac005e436e6598b30e0857ba69f7c17c0b0f9d6880176943"
+      },
+      {
+        "split": "validation",
+        "file": "original/validation-00000-of-00001.parquet",
+        "rows": 766,
+        "sha256": "03c375cfe3c2491a44d6ae735d9901b01f5434f1fcbbd666eb7d43de5ecd2741"
+      },
+      {
+        "split": "test",
+        "file": "original/test-00000-of-00001.parquet",
+        "rows": 768,
+        "sha256": "041a26a9c45ced239a9282c14b99ae2fe61abde40b409042817eb996d2b60086"
+      }
+    ],
+    "dataset": "isear",
+    "expected_rows": 7666,
+    "observed_rows": 7666,
+    "group_column": "ID",
+    "fingerprint": "920b18806243ae78"
+  },
+  "stats": {
+    "n_original": 7666,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 130,
+    "n_duplicates_removed": 55,
+    "n_removed": 185,
+    "n_final": 7481,
+    "n_classes": 7,
+    "min_class_size": 1052,
+    "max_class_size": 1083,
+    "imbalance_ratio": 1.029467680608365
+  },
+  "class_distribution": [
+    {
+      "dataset": "isear",
+      "label": 0,
+      "label_name": "anger",
+      "n_before": 1096,
+      "n_after": 1083
+    },
+    {
+      "dataset": "isear",
+      "label": 1,
+      "label_name": "disgust",
+      "n_before": 1096,
+      "n_after": 1074
+    },
+    {
+      "dataset": "isear",
+      "label": 2,
+      "label_name": "fear",
+      "n_before": 1095,
+      "n_after": 1080
+    },
+    {
+      "dataset": "isear",
+      "label": 3,
+      "label_name": "guilt",
+      "n_before": 1093,
+      "n_after": 1061
+    },
+    {
+      "dataset": "isear",
+      "label": 4,
+      "label_name": "joy",
+      "n_before": 1094,
+      "n_after": 1079
+    },
+    {
+      "dataset": "isear",
+      "label": 5,
+      "label_name": "sadness",
+      "n_before": 1096,
+      "n_after": 1052
+    },
+    {
+      "dataset": "isear",
+      "label": 6,
+      "label_name": "shame",
+      "n_before": 1096,
+      "n_after": 1052
+    }
+  ],
+  "conflicts": [
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "anger|shame",
+      "example_ids": "train-1076|train-2690"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "guilt|shame",
+      "example_ids": "train-1575|test-686"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 3,
+      "labels": "disgust|guilt|shame",
+      "example_ids": "train-34|train-4757|test-350"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 3,
+      "labels": "disgust|fear|shame",
+      "example_ids": "train-2550|train-6064|validation-606"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "anger|disgust",
+      "example_ids": "train-255|train-1687"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 4,
+      "labels": "guilt|shame",
+      "example_ids": "train-2063|train-3506|train-4636|train-5019"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "guilt|shame",
+      "example_ids": "test-293|test-387"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "sadness|shame",
+      "example_ids": "train-3891|train-5415"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "anger|sadness",
+      "example_ids": "train-2456|validation-322"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "disgust|shame",
+      "example_ids": "train-3816|validation-464"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 7,
+      "labels": "anger|disgust|guilt|shame",
+      "example_ids": "train-870|train-2075|train-3069|train-3186|train-4286|train-5191|train-5423"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 4,
+      "labels": "disgust|fear|guilt|shame",
+      "example_ids": "train-1368|train-2246|validation-442|test-373"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "guilt|shame",
+      "example_ids": "train-2092|train-6118"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "anger|guilt",
+      "example_ids": "train-4412|validation-35"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 78,
+      "labels": "anger|disgust|fear|guilt|joy|sadness|shame",
+      "example_ids": "train-13|train-26|train-375|train-406|train-458|train-479|train-481|train-621|train-625|train-757|train-914|train-950|train-1007|train-1066|train-1348|train-1534|train-1809|train-1915|train-1965|train-2027|train-2088|train-2158|train-2227|train-2322|train-2429|train-2517|train-2526|train-2583|train-2599|train-2605|train-2862|train-2952|train-2968|train-2980|train-3208|train-3219|train-3293|train-3372|train-3411|train-3508|train-3514|train-3589|train-3728|train-3749|train-3756|train-3782|train-3883|train-3930|train-4004|train-4145|train-4146|train-4204|train-4407|train-4739|train-5066|train-5110|train-5257|train-5301|train-5373|train-5654|train-5703|train-5709|train-5722|train-5947|train-6048|validation-13|validation-512|validation-571|validation-588|validation-629|test-37|test-191|test-212|test-332|test-546|test-615|test-709|test-733"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "fear|guilt",
+      "example_ids": "train-556|train-5830"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "disgust|guilt",
+      "example_ids": "train-2541|train-4024"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 5,
+      "labels": "guilt|shame",
+      "example_ids": "train-531|train-2164|train-2845|validation-587|test-190"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "sadness|shame",
+      "example_ids": "train-3948|train-5177"
+    },
+    {
+      "dataset": "isear",
+      "n_occurrences": 2,
+      "labels": "disgust|sadness",
+      "example_ids": "train-2557|train-5792"
+    }
+  ]
+}

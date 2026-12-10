@@ -1,0 +1,78 @@
+{
+  "source": {
+    "repo": "SetFit/bbc-news",
+    "revision": "9c31f7087a8c225be8b4c420d70216ef1f121eb0",
+    "files": [
+      {
+        "split": "train",
+        "file": "train.jsonl",
+        "rows": 1225,
+        "sha256": "67c7468203c352fdd867cfd65a56358884b07d0bf48245e4134a6606fe43c0eb"
+      },
+      {
+        "split": "test",
+        "file": "test.jsonl",
+        "rows": 1000,
+        "sha256": "8d8c05767052607390c92a219f4c90bc571a4b005472b0aaa5bcafcd5cc08bed"
+      }
+    ],
+    "dataset": "bbc_news",
+    "expected_rows": 2225,
+    "observed_rows": 2225,
+    "group_column": null,
+    "fingerprint": "ca31a536bfc7b2eb"
+  },
+  "stats": {
+    "n_original": 2225,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 101,
+    "n_removed": 101,
+    "n_final": 2124,
+    "n_classes": 5,
+    "min_class_size": 347,
+    "max_class_size": 503,
+    "imbalance_ratio": 1.4495677233429394
+  },
+  "class_distribution": [
+    {
+      "dataset": "bbc_news",
+      "label": 0,
+      "label_name": "business",
+      "n_before": 510,
+      "n_after": 503
+    },
+    {
+      "dataset": "bbc_news",
+      "label": 1,
+      "label_name": "entertainment",
+      "n_before": 386,
+      "n_after": 369
+    },
+    {
+      "dataset": "bbc_news",
+      "label": 2,
+      "label_name": "politics",
+      "n_before": 417,
+      "n_after": 403
+    },
+    {
+      "dataset": "bbc_news",
+      "label": 3,
+      "label_name": "sport",
+      "n_before": 511,
+      "n_after": 502
+    },
+    {
+      "dataset": "bbc_news",
+      "label": 4,
+      "label_name": "tech",
+      "n_before": 401,
+      "n_after": 347
+    }
+  ],
+  "conflicts": []
+}

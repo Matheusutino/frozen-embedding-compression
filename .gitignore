@@ -1,0 +1,24 @@
+# Environment
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Datasets, embeddings, checkpoints
+data/*
+cache/*
+!data/.gitkeep
+!cache/.gitkeep
+
+# Bulky or machine-generated results; the tables, splits and statistics are versioned
+results/raw/
+results/logs/
+results/tables/predictions.parquet
+results/calibration/raw/
+results/calibration/logs/
+results/calibration/tables/
+
+# Kaggle downloads and saved state
+kaggle_output/
+kaggle_state/

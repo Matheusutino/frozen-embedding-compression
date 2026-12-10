@@ -1,0 +1,57 @@
+{
+  "source": {
+    "repo": "climatebert/climate_detection",
+    "revision": "6a4f150e4aa67e964c61134ef36e5c7e1ace8335",
+    "files": [
+      {
+        "split": "train",
+        "file": "data/train-00000-of-00001-4b831beb8839bf3e.parquet",
+        "rows": 1300,
+        "sha256": "34dbe4e38297bd2e22a940569548e1c61abe18ed4f98b9e234b808a4d7c5f06a"
+      },
+      {
+        "split": "test",
+        "file": "data/test-00000-of-00001-87f8706e009e9b75.parquet",
+        "rows": 400,
+        "sha256": "c90c97b35f240c7bb8f5c5197a24394166c4e33ed00aa0bc0b4d7f163bd34179"
+      }
+    ],
+    "dataset": "climate_detection",
+    "expected_rows": 1700,
+    "observed_rows": 1700,
+    "group_column": null,
+    "fingerprint": "b12c60b7219d7414"
+  },
+  "stats": {
+    "n_original": 1700,
+    "n_missing_text": 0,
+    "n_empty_text": 0,
+    "n_missing_label": 0,
+    "n_invalid_label": 0,
+    "n_conflicting_removed": 0,
+    "n_duplicates_removed": 0,
+    "n_removed": 0,
+    "n_final": 1700,
+    "n_classes": 2,
+    "min_class_size": 380,
+    "max_class_size": 1320,
+    "imbalance_ratio": 3.473684210526316
+  },
+  "class_distribution": [
+    {
+      "dataset": "climate_detection",
+      "label": 0,
+      "label_name": "no",
+      "n_before": 380,
+      "n_after": 380
+    },
+    {
+      "dataset": "climate_detection",
+      "label": 1,
+      "label_name": "yes",
+      "n_before": 1320,
+      "n_after": 1320
+    }
+  ],
+  "conflicts": []
+}

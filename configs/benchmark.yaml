@@ -1,0 +1,192 @@
+# Compressing Frozen Text Embeddings: A Comparative Study of Supervised and Unsupervised Methods
+#
+# Single source of truth for the benchmark. Every value that can change a number is here.
+seed: 42
+
+paths:
+  data: data
+  cache: cache
+  results: results
+
+threads:
+  encoder: 8      # embedding extraction (physical cores)
+  downstream: 1   # reducers and classifier: seeded UMAP is single-threaded, so everything is
+  pin_to_performance_cores: true  # on hybrid CPUs, keep timings off the efficiency cores
+
+cv:
+  outer_folds: 5
+  inner_folds: 5  # one split of a 5-way partition = 80% inner train / 20% validation
+
+# Fraction of the original dimensions that is KEPT.
+ratios: [0.75, 0.50, 0.25]
+
+methods:
+  original: {family: baseline, params: {}}
+  random_selection: {family: unsupervised, params: {}}
+  gaussian_rp: {family: unsupervised, params: {}}
+  pca: {family: unsupervised, params: {svd_solver: full, whiten: false}}
+  umap:
+    family: unsupervised
+    params: &umap
+      n_neighbors: 15
+      min_dist: 0.1
+      metric: cosine
+      init: spectral               # library default
+      n_epochs: null               # library rule: 500 up to 10k examples, 200 above
+      compatibility_layout: true   # the published 0.5.x algorithm, made explicit
+  anova: {family: supervised, params: {}}
+  pls: {family: supervised, params: {scale: false, max_iter: 500, tol: 1.0e-6}}
+  supervised_umap:
+    family: supervised
+    params: *umap        # same object on purpose: only the labels differ
+
+classifier:
+  C: [0.01, 0.1, 1.0, 10.0]
+  solver: lbfgs
+  l1_ratio: 0.0          # pure L2 (scikit-learn >= 1.8 spelling of penalty="l2")
+  max_iter: 2000
+  tol: 1.0e-4            # library default
+  class_weight: null
+
+timing:
+  # Fast calls are repeated and the median is reported; slow calls run once.
+  max_repeats: 5
+  repeat_budget_seconds: 1.0
+
+encoders:
+  granite_small_r2:
+    repo: ibm-granite/granite-embedding-small-english-r2
+    revision: 2ab6fa8ea2d674564defd37171ae19079b864b33
+    dim: 384
+    max_tokens: 8192
+    prompt: null
+  gte_modernbert:
+    repo: Alibaba-NLP/gte-modernbert-base
+    revision: e7f32e3c00f91d699e8c43b53106206bcc72bb22
+    dim: 768
+    max_tokens: 8192
+    prompt: null
+  embeddinggemma:
+    repo: google/embeddinggemma-300m
+    revision: 57c266a740f537b4dc058e1b0cda161fd15afa75
+    dim: 768
+    max_tokens: 2048
+    prompt: "task: classification | query: "   # classification prompt from the model card
+
+# expected_rows / expected_classes are checked against the downloaded files.
+datasets:
+  climate_detection:
+    source: hf
+    repo: climatebert/climate_detection
+    revision: 6a4f150e4aa67e964c61134ef36e5c7e1ace8335
+    files:
+      train: data/train-00000-of-00001-4b831beb8839bf3e.parquet
+      test: data/test-00000-of-00001-87f8706e009e9b75.parquet
+    text: text
+    label: label
+    expected_rows: 1700
+    expected_classes: 2
+  acl_arc:
+    source: hf
+    repo: kejian/ACL-ARC
+    revision: 182a5e400d3e4b9af4ec5c7e5d3aed6f45ee821a
+    files:
+      train: data/train-00000-of-00001-b563a0381b52aea7.parquet
+      validation: data/validation-00000-of-00001-f53aff490c2008d5.parquet
+      test: data/test-00000-of-00001-b805010d00091d47.parquet
+    text: text
+    label: intent
+    labels: [Background, Uses, CompareOrContrast, Motivation, Extends, Future]
+    group: citing_paper_id
+    expected_rows: 1941
+    expected_classes: 6
+  bbc_news:
+    source: hf
+    repo: SetFit/bbc-news
+    revision: 9c31f7087a8c225be8b4c420d70216ef1f121eb0
+    files: {train: train.jsonl, test: test.jsonl}
+    text: text
+    label: label_text
+    labels: [business, entertainment, politics, sport, tech]
+    expected_rows: 2225
+    expected_classes: 5
+    batch_size: 4
+  tweet_eval_irony:
+    source: hf
+    repo: cardiffnlp/tweet_eval
+    revision: b3a375baf0f409c77e6bc7aa35102b7b3534f8be
+    files:
+      train: irony/train-00000-of-00001.parquet
+      validation: irony/validation-00000-of-00001.parquet
+      test: irony/test-00000-of-00001.parquet
+    text: text
+    label: label
+    expected_rows: 4601
+    expected_classes: 2
+  amazon_counterfactual:
+    # Official release: the mteb/amazon_counterfactual mirror holds only half of the test split.
+    source: url
+    repo: amazon-science/amazon-multilingual-counterfactual-dataset
+    revision: 3cc7de48bd8a1e8814dabe18697098f685e00d9e
+    base_url: https://raw.githubusercontent.com/{repo}/{revision}/{file}
+    files: {train: data/EN_train.tsv, validation: data/EN_valid.tsv, test: data/EN_test.tsv}
+    text: sentence
+    label: is_counterfactual
+    labels: [not-counterfactual, counterfactual]
+    expected_rows: 5023
+    expected_classes: 2
+  financial_phrasebank:
+    source: hf
+    repo: takala/financial_phrasebank
+    revision: 8d3fe0c36d5feec6b3cc5e455b0fcb4820fb9964
+    files: {all: data/FinancialPhraseBank-v1.0.zip}
+    zip_member: FinancialPhraseBank-v1.0/Sentences_50Agree.txt
+    text: text
+    label: label
+    labels: [negative, neutral, positive]
+    expected_rows: 4846
+    expected_classes: 3
+  sms_spam:
+    source: hf
+    repo: ucirvine/sms_spam
+    revision: cae486f927c250fe1d4a5b55f11357964ed1646c
+    files: {train: plain_text/train-00000-of-00001.parquet}
+    text: sms
+    label: label
+    expected_rows: 5574
+    expected_classes: 2
+  trec:
+    source: hf
+    repo: SetFit/TREC-QC
+    revision: 0a34640b3cac3affef6f0abdfb81e3d0ecffcf92
+    files: {train: train.jsonl, test: test.jsonl}
+    text: text
+    label: label_coarse_original
+    labels: [ABBR, DESC, ENTY, HUM, LOC, NUM]
+    expected_rows: 5952
+    expected_classes: 6
+  isear:
+    source: hf
+    repo: savalera/isear-from-original
+    revision: 9741e2c3fc20757958c9b67ce61aa09016be6cd8
+    files:
+      train: original/train-00000-of-00001.parquet
+      validation: original/validation-00000-of-00001.parquet
+      test: original/test-00000-of-00001.parquet
+    text: SIT
+    label: Field1
+    labels: [anger, disgust, fear, guilt, joy, sadness, shame]
+    group: ID            # respondent: each person wrote up to seven reports
+    expected_rows: 7666
+    expected_classes: 7
+  banking77:
+    source: hf
+    repo: PolyAI/banking77
+    revision: 1846984189f2bc0ac51c6fc3a600fa9e1714e0c6
+    files:
+      train: data/train-00000-of-00001.parquet
+      test: data/test-00000-of-00001.parquet
+    text: text
+    label: label
+    expected_rows: 13083
+    expected_classes: 77
