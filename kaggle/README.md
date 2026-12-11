@@ -4,7 +4,8 @@ Runs the benchmark in a private, CPU-only Kaggle notebook. `run_experiment.py` c
 environment, downloads data and checkpoints, runs, verifies and saves the state to `/kaggle/working/`.
 
 > **Status:** validated on Kaggle on 2026-12-10. The integration test completed all 22 conditions in 11 min (peak RAM 3.0 GB), and
-> a second session restored its state from a private Dataset and recomputed nothing. Secrets have not been exercised remotely.
+> a second session restored its state from a private Dataset and recomputed nothing. Five parallel notebooks then completed
+> 1,100 conditions on identical hardware. Secrets have not been exercised remotely.
 
 ## 1. Initial setup
 
@@ -78,13 +79,27 @@ Another option is to point `"kernel_sources"` to an earlier notebook.
 
 Keep the Dataset private: it contains texts from the original datasets, which are subject to their own licenses.
 
+### Several notebooks at once
+
+`run_queue.py` splits the benchmark into 12 private notebooks and keeps at most five running, the number of CPU sessions Kaggle has
+been reported to allow per account. It starts the next one as soon as one ends, and downloads the outputs to `kaggle_output/parallel/`:
+
+```bash
+mkdir -p kaggle_output
+nohup python3 kaggle/run_queue.py --user YOUR_KAGGLE_USERNAME > kaggle_output/queue.log 2>&1 &
+tail -f kaggle_output/queue.log
+```
+
+The commit must be on GitHub first. Running the same command again continues an interrupted queue. `JOBS` covers what was still
+missing on 2026-12-11: Granite and GTE had already run on the other five datasets.
+
 ## 6. Credentials
 
 | Credential | When | How |
 |---|---|---|
 | Kaggle | always | CLI login (step 1) |
 | GitHub | only if the repository is private | fine-grained token with read access to *Contents* on that repository |
-| Hugging Face | only for `embeddinggemma` | read token, with the model license accepted |
+| Hugging Face | only for gated models; none in the current configuration | read token, with the model license accepted |
 
 To use Secrets, create them in the notebook editor under **Add-ons > Secrets**, attach them to this notebook and put their names in
 `SETTINGS`. There are reports that notebooks pushed through the CLI lose this attachment. If the script says a Secret is not
@@ -98,5 +113,6 @@ Tokens reach only the process that needs them, through environment variables. Th
 - CPUs, RAM and disk are detected within the container limits. Extraction uses one thread per physical core.
 - Reducers and classifier always use 1 thread, as in the protocol.
 - The session had 4 logical CPUs (2 physical cores, Xeon 2.20 GHz) and 32 GB of RAM, and ran about twice as slow as the
-  i5-13420H used for the cost estimate. Expect roughly 50 h for the full benchmark, that is, **about five sessions**.
+  i5-13420H used for the cost estimate. Expect roughly 50 h for the full benchmark, that is, **about five
+  sessions** in sequence, or roughly a quarter of that time with five notebooks in parallel.
 - Sessions may land on different CPUs. To analyze timings, compare only records with the same `cpu` value.

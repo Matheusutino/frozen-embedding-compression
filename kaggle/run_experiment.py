@@ -34,7 +34,7 @@ SETTINGS = {
     "verify": True,
     # Labels of Kaggle Secrets (never the values). None when not needed.
     "github_secret": None,  # only for a private repository
-    "hf_secret": None,  # only for embeddinggemma
+    "hf_secret": None,  # only for gated models
 }
 SETTINGS.update(json.loads(os.environ.get("FEC_KAGGLE_SETTINGS", "{}")))
 

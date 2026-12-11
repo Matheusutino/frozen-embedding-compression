@@ -61,7 +61,8 @@ better separated than those it will see at test time. This is a property of the 
 - The five folds share training data, so their standard deviation underestimates the real uncertainty.
 - Times are comparable only on the same machine. Each record stores the CPU model in `cpu`.
 
-## Pending
-
-- **EmbeddingGemma:** gated checkpoint, not yet downloaded or tested. The configured dimensionality, token limit and prompt come
-  from its documentation. The first load checks the dimensionality and the limit, and fails on a mismatch.
+**Encoders**
+- Nomic Embed replaced EmbeddingGemma, which was in the original plan. EmbeddingGemma is gated and would have required a personal
+  token on every remote notebook. Both were tried on one fold of Climate Detection first; no EmbeddingGemma result is included.
+- Nomic was trained with up to 2,048 tokens, although the checkpoint accepts 8,192. Only 7 of the 2,124 BBC News texts exceed
+  2,048; they are encoded in full, as the checkpoint does by default.

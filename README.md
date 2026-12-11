@@ -7,7 +7,7 @@ compressed to 75%, 50% or 25% of their dimensions?
 | | |
 |---|---|
 | Datasets | 10 English text classification datasets, from 2 to 77 classes |
-| Encoders | Granite Embedding Small R2, GTE ModernBERT Base, EmbeddingGemma 300M |
+| Encoders | Granite Embedding Small R2, GTE ModernBERT Base, Nomic Embed Text v1.5 |
 | Unsupervised | Random Feature Selection, Gaussian Random Projection, PCA, UMAP |
 | Supervised | ANOVA, PLS, Supervised UMAP |
 | Evaluation | Logistic regression, stratified 5-fold with inner validation, Macro-F1 |
@@ -19,7 +19,6 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.
 
 ```bash
 uv sync
-uv run hf auth login      # EmbeddingGemma only: accept the license on the model page first
 scripts/pilot.sh          # tests + pilot (1 dataset, 1 encoder, every method, 1 fold)
 scripts/run_full.sh       # full benchmark; can be interrupted and resumed
 ```

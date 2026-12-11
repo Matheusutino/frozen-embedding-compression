@@ -14,7 +14,7 @@ import pandas as pd
 
 from frozen_embedding_compression.config import ROOT, load_config, write_csv
 
-UNMEASURED_PARAMS = {"embeddinggemma": 302_863_104}
+UNMEASURED_PARAMS = {"nomic_embed_v1_5": 136_731_648}
 
 
 def main():

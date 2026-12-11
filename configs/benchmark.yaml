@@ -66,12 +66,12 @@ encoders:
     dim: 768
     max_tokens: 8192
     prompt: null
-  embeddinggemma:
-    repo: google/embeddinggemma-300m
-    revision: 57c266a740f537b4dc058e1b0cda161fd15afa75
+  nomic_embed_v1_5:
+    repo: nomic-ai/nomic-embed-text-v1.5
+    revision: e9b6763023c676ca8431644204f50c2b100d9aab
     dim: 768
-    max_tokens: 2048
-    prompt: "task: classification | query: "   # classification prompt from the model card
+    max_tokens: 8192
+    prompt: "classification: "   # task prefix from the model card
 
 # expected_rows / expected_classes are checked against the downloaded files.
 datasets:

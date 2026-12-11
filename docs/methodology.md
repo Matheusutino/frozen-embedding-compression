@@ -23,7 +23,7 @@ selected C, remain bit-identical for all eight methods.
 |---|---|---:|---:|---|---|
 | `granite_small_r2` | ibm-granite/granite-embedding-small-english-r2 | 384 | 8,192 | CLS | none |
 | `gte_modernbert` | Alibaba-NLP/gte-modernbert-base | 768 | 8,192 | CLS | none |
-| `embeddinggemma` | google/embeddinggemma-300m | 768 | 2,048 | as in the checkpoint | `task: classification \| query: ` |
+| `nomic_embed_v1_5` | nomic-ai/nomic-embed-text-v1.5 | 768 | 8,192 | mean | `classification: ` |
 
 Each checkpoint uses its own Sentence Transformers pipeline, with a pinned revision, float32 and L2 normalization. Text is
 passed as published, and truncation is the encoder's own. Embeddings are extracted once per dataset × encoder pair and

@@ -42,14 +42,14 @@ interpolated for the rest.
 
 | Stage | Hours |
 |---|---:|
-| Embedding extraction | 2.8 |
+| Embedding extraction | 1.9 |
 | PLS | 8.0 |
 | Supervised UMAP | 7.6 |
 | UMAP | 7.5 |
 | Other methods | 0.4 |
-| **Total** | **about 26** |
+| **Total** | **about 25** |
 
-Banking77 accounts for 8.4 h. The EmbeddingGemma share was extrapolated from GTE, since that encoder has not been measured yet.
+Banking77 accounts for 8.4 h. The extraction share of Nomic was extrapolated from GTE.
 To redo the estimate: `scripts/calibrate.sh`. Avoid other workloads during a run and do not run two copies: time is one of the results.
 
 On Kaggle's free CPUs, expect about twice that time; see [kaggle/README.md](../kaggle/README.md).
