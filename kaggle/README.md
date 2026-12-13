@@ -4,8 +4,8 @@ Runs the benchmark in a private, CPU-only Kaggle notebook. `run_experiment.py` c
 environment, downloads data and checkpoints, runs, verifies and saves the state to `/kaggle/working/`.
 
 > **Status:** validated on Kaggle on 2026-12-10. The integration test completed all 22 conditions in 11 min (peak RAM 3.0 GB), and
-> a second session restored its state from a private Dataset and recomputed nothing. Five parallel notebooks then completed
-> 1,100 conditions on identical hardware. Secrets have not been exercised remotely.
+> a second session restored its state from a private Dataset and recomputed nothing. The full benchmark then ran in 17 parallel
+> notebooks, all on the same CPU type. Secrets have not been exercised remotely.
 
 ## 1. Initial setup
 
@@ -46,6 +46,7 @@ Edit `SETTINGS` before `push`. The default is the integration test: Climate Dete
 | `max_hours` | stops before the 12 h session limit and saves the state |
 | `verify` | runs the tests and fails if any check does not pass |
 | `github_secret`, `hf_secret` | names of Kaggle Secrets, never their values |
+| `require_cpu` | text the CPU model must contain, such as `Xeon`; otherwise the notebook stops at once |
 
 ## 4. Outputs
 
@@ -57,7 +58,7 @@ Edit `SETTINGS` before `push`. The default is the integration test: Climate Dete
 | `run_metadata.json` | commit, machine, checks, stage durations and peak RAM |
 | `logs/kaggle.log` | full log |
 
-The run succeeded if `outcome` is `complete` and every entry in `checks` is `true`. `incomplete` means time ran out: resume it.
+The run succeeded if `outcome` is `complete` and every entry in `checks` is `true`. `incomplete` means time ran out: resume it. `wrong_cpu` means the notebook stopped on another CPU.
 `failed` ends the notebook with an error, but the state is still saved.
 
 ## 5. Resuming
@@ -81,17 +82,28 @@ Keep the Dataset private: it contains texts from the original datasets, which ar
 
 ### Several notebooks at once
 
-`run_queue.py` splits the benchmark into 12 private notebooks and keeps at most five running, the number of CPU sessions Kaggle has
-been reported to allow per account. It starts the next one as soon as one ends, and downloads the outputs to `kaggle_output/parallel/`:
+`run_queue.py` splits the benchmark into private notebooks and keeps at most five running, the number of CPU sessions Kaggle has
+been reported to allow per account. It starts the next one as soon as one ends and downloads the outputs to `kaggle_output/parallel/`.
+Run it as a user service, so that closing the editor or terminal does not stop it:
 
 ```bash
 mkdir -p kaggle_output
-nohup python3 kaggle/run_queue.py --user YOUR_KAGGLE_USERNAME > kaggle_output/queue.log 2>&1 &
+systemd-run --user --unit fec-queue --working-directory="$PWD" \
+  -p StandardOutput=append:"$PWD/kaggle_output/queue.log" -p StandardError=append:"$PWD/kaggle_output/queue.log" \
+  /usr/bin/python3 kaggle/run_queue.py --user YOUR_KAGGLE_USERNAME --require-cpu Xeon
 tail -f kaggle_output/queue.log
 ```
 
-The commit must be on GitHub first. Running the same command again continues an interrupted queue. `JOBS` covers what was still
-missing on 2026-12-11: Granite and GTE had already run on the other five datasets.
+- The commit must be on GitHub first. Running the same command again continues an interrupted queue (after a reboot, for example).
+- `--require-cpu Xeon` makes a notebook stop within a minute if it lands on another CPU; the queue pushes it again 10 minutes later.
+- `--jobs` selects notebooks by name. `JOBS` lists what was still missing on 2026-12-11.
+- If the log keeps saying `no status`, the CLI login has probably expired: run `kaggle auth login --force`.
+
+To merge the downloaded states and build the tables:
+
+```bash
+uv run python kaggle/merge_runs.py kaggle_output/parallel kaggle_output/merged
+```
 
 ## 6. Credentials
 

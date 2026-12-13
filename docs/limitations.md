@@ -4,7 +4,7 @@ Read this before interpreting the numbers. Items 1 to 4 directly affect the comp
 
 ## 1. The C grid constrains some methods more than others
 
-The largest value in the grid, C = 10, was selected in 19 of the 22 pilot conditions. The embeddings have unit norm, and selection
+The largest value in the grid, C = 10, was selected in 76% of the 3,300 evaluations (19 of the 22 pilot conditions). The embeddings have unit norm, and selection
 methods discard part of it: with 25% of the dimensions the scale drops by half, which amounts to stronger regularization.
 A diagnostic run **on the inner validation set only** (`scripts/diagnose_c_grid.py`) measured the gain from allowing C = 100 or 1,000:
 
@@ -28,6 +28,10 @@ PLS at 75% changed, by 0.5 pp. With the same embeddings on the same machine, res
 
 Use a single embedding cache and a single machine type for the whole study, and do not interpret differences of about 2 pp
 between UMAP conditions on a single fold.
+
+The final study follows this rule. TREC first ran on an AMD EPYC and was rerun on the Xeon used by every other notebook; only the
+Xeon run is included. Between the two, the fold-level Macro-F1 differed by up to 3.3 pp for UMAP, 2.0 pp for PLS and 0.7 pp even
+for Original, since the embeddings themselves differ slightly between CPUs. Times on the AMD machine were 1.9 times shorter.
 
 ## 3. PLS exhausts the supervised signal when there are few classes
 
@@ -60,6 +64,8 @@ better separated than those it will see at test time. This is a property of the 
 **Statistics and timing**
 - The five folds share training data, so their standard deviation underestimates the real uncertainty.
 - Times are comparable only on the same machine. Each record stores the CPU model in `cpu`.
+- The `peak_ram_gb` of some Kaggle runs (about 25 GB) counts memory outside the notebook. The container's own peak,
+  `container_peak_ram_gb`, never exceeded 7.2 GB.
 
 **Encoders**
 - Nomic Embed replaced EmbeddingGemma, which was in the original plan. EmbeddingGemma is gated and would have required a personal

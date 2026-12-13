@@ -1,5 +1,40 @@
 # Results
 
+## Main findings
+
+All 3,300 evaluations: 10 datasets × 3 encoders × 22 conditions × 5 folds. Every notebook ran on the same CPU type, an Intel Xeon
+at 2.20 GHz with 4 logical CPUs (`results/environment/kaggle_runs.csv`). Each dataset × encoder pair ran entirely on one machine.
+
+**RQ1.** Mean Macro-F1 change against Original, in percentage points, over the 30 dataset × encoder pairs:
+
+| Method | 75% | 50% | 25% | Worst pair at 25% |
+|---|---:|---:|---:|---:|
+| PCA | −0.07 | −0.29 | −0.75 | −4.9 |
+| PLS | −0.57 | −0.59 | −0.58 | −6.0 |
+| ANOVA | −0.38 | −1.11 | −3.07 | −13.8 |
+| Gaussian Random Projection | −0.96 | −1.63 | −4.06 | −15.5 |
+| Random Feature Selection | −0.61 | −1.67 | −4.95 | −19.1 |
+| Supervised UMAP | −5.43 | −5.35 | −5.39 | −18.4 |
+| UMAP | −12.66 | −12.58 | −12.76 | −36.7 |
+
+**RQ2.** Supervised method minus its unsupervised counterpart, over 90 dataset × encoder × ratio blocks:
+
+| Comparison | Mean difference | Wins / losses | Wilcoxon p (10 datasets) |
+|---|---:|---:|---:|
+| ANOVA − Random Feature Selection | +0.89 pp | 71 / 19 | 0.002 |
+| Supervised UMAP − UMAP | +7.28 pp | 86 / 4 | 0.004 |
+| PLS − PCA | −0.21 pp | 53 / 37 | 0.49 |
+
+Average ranks (1 = best): PCA 1.82, PLS 2.09, ANOVA 3.21, Random Feature Selection 4.20, Gaussian Random Projection 4.26,
+Supervised UMAP 5.58, UMAP 6.84. The advantage of ANOVA grows with compression (+1.9 pp at 25%, 30 wins out of 30).
+
+**RQ3.** Granite, with 384 dimensions, loses the most; Nomic the least. TREC and ACL-ARC are the most sensitive datasets.
+
+**RQ4.** PLS, UMAP and Supervised UMAP take 54 to 69 s on average to fit; PCA, ANOVA and the random methods under 0.5 s.
+
+Read [Limitations](limitations.md) before drawing conclusions, in particular the C grid. The local pilot that validated the
+pipeline is kept in `results/pilot/` and is not part of these results.
+
 ## Metrics
 
 | Metric | Definition |
@@ -24,7 +59,8 @@ the sample one (`ddof=1`) over the five folds. Ranks skip blocks in which any me
 | `tables/c_search.csv` | validation Macro-F1 of each C |
 | `tables/predictions.parquet` | individual predictions |
 | `models/` | dimensionality, parameters, revision and extraction time |
-| `environment/`, `logs/` | hardware, software and logs |
+| `environment/kaggle_runs.csv` | notebook, commit, CPU, duration and memory of every Kaggle run |
+| `pilot/` | tables and environment of the local pilot; **not part of the results** |
 | `calibration/` | extra measurements for the cost estimate; **not part of the results** |
 
 ## Research questions

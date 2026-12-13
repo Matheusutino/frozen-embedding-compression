@@ -22,3 +22,4 @@ results/calibration/tables/
 # Kaggle downloads and saved state
 kaggle_output/
 kaggle_state/
+results/pilot/tables/predictions.parquet

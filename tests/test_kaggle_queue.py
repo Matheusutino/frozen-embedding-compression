@@ -62,3 +62,27 @@ def test_jobs_use_names_of_the_configuration_without_overlap():
     pairs = [(d, e) for d, encoders in queue.JOBS.values() for e in encoders]
     assert len(pairs) == len(set(pairs)) == 20
     assert all(d in cfg["datasets"] and e in cfg["encoders"] for d, e in pairs)
+
+
+def test_queue_redoes_a_notebook_that_landed_on_another_cpu(tmp_path, monkeypatch):
+    pushed, outcomes = [], iter(["wrong_cpu", "complete"])
+
+    def kaggle(*args):
+        if args[1] == "push":
+            pushed.append((Path(args[3]) / "run_experiment.py").read_text())
+            return "Kernel version 1 successfully pushed."
+        if args[1] == "status":
+            return '"KernelWorkerStatus.COMPLETE"'
+        folder = Path(args[4])
+        (folder / "run_metadata.json").write_text(json.dumps({"outcome": next(outcomes)}))
+        (folder / "fec_storage.tar").write_text("")
+        return ""
+
+    monkeypatch.setattr(queue, "kaggle", kaggle)
+    jobs = [{"name": "fec-trec", "slug": "fec-trec", "state": "pending", "attempts": 0}]
+    for _ in range(10):
+        queue.step("user", jobs, "a" * 40, tmp_path, 5, cpu="Xeon", retry_wait=0)
+        if jobs[0]["state"] == "done":
+            break
+    assert jobs[0]["outcome"] == "complete" and jobs[0]["cpu_retries"] == 1 and len(pushed) == 2
+    assert all('"require_cpu": "Xeon"' in code for code in pushed)

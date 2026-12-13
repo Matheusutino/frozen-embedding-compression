@@ -13,6 +13,10 @@ compressed to 75%, 50% or 25% of their dimensions?
 | Evaluation | Logistic regression, stratified 5-fold with inner validation, Macro-F1 |
 | Total | 10 × 3 × 22 conditions × 5 folds = 3,300 evaluations, CPU only |
 
+**Status:** complete. All 3,300 evaluations ran on Kaggle CPUs of a single type. PCA preserves the most information at every
+compression level. Labels help where the unsupervised counterpart is weak (ANOVA over random selection, Supervised UMAP over UMAP),
+but PLS does not beat PCA. See [Results](docs/results.md).
+
 ## Quick start
 
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12.

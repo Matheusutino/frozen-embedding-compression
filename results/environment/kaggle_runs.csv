@@ -1,0 +1,18 @@
+notebook,datasets,encoders,commit,started_at,outcome,conditions,hours,cpu,logical_cpus,physical_cores,ram_gb,accelerators,container_peak_ram_gb,checks_passed,checks
+fec-acl-arc,acl_arc,granite_small_r2 gte_modernbert,42f5317cb68d965553861458e6c99400974fcf40,2026-12-10T17:55:43+00:00,complete,220,0.67,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.97,9,9
+fec-acl-arc-nomic,acl_arc,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T13:21:25+00:00,complete,110,0.55,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.59,9,9
+fec-amazon-counterfactual,amazon_counterfactual,granite_small_r2 gte_modernbert nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T11:43:18+00:00,complete,330,5.47,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.83,9,9
+fec-banking77-granite,banking77,granite_small_r2,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T11:43:19+00:00,complete,110,2.91,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,4.79,9,9
+fec-banking77-gte,banking77,gte_modernbert,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-11T17:26:56+00:00,complete,110,8.18,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.42,9,9
+fec-banking77-nomic,banking77,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-11T17:26:59+00:00,complete,110,7.1,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.93,9,9
+fec-bbc-news,bbc_news,granite_small_r2 gte_modernbert,42f5317cb68d965553861458e6c99400974fcf40,2026-12-10T17:55:49+00:00,complete,220,2.32,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,7.16,9,9
+fec-bbc-news-nomic,bbc_news,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T11:43:23+00:00,complete,110,1.36,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.3,9,9
+fec-climate-detection,climate_detection,granite_small_r2 gte_modernbert,42f5317cb68d965553861458e6c99400974fcf40,2026-12-10T17:55:45+00:00,complete,220,0.87,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.43,9,9
+fec-climate-detection-nomic,climate_detection,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T13:06:25+00:00,complete,110,0.64,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.16,9,9
+fec-financial-phrasebank,financial_phrasebank,granite_small_r2 gte_modernbert,42f5317cb68d965553861458e6c99400974fcf40,2026-12-10T17:55:49+00:00,complete,220,2.78,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.77,9,9
+fec-financial-phrasebank-nomic,financial_phrasebank,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T11:43:23+00:00,complete,110,2.34,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.64,9,9
+fec-isear,isear,granite_small_r2 gte_modernbert nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-11T17:26:59+00:00,complete,330,6.48,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,7.11,9,9
+fec-sms-spam,sms_spam,granite_small_r2 gte_modernbert nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-11T17:27:04+00:00,complete,330,4.26,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.93,9,9
+fec-trec,trec,granite_small_r2 gte_modernbert nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T19:48:23+00:00,complete,330,5.85,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.77,9,9
+fec-tweet-eval-irony,tweet_eval_irony,granite_small_r2 gte_modernbert,42f5317cb68d965553861458e6c99400974fcf40,2026-12-10T17:55:47+00:00,complete,220,2.3,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,6.03,9,9
+fec-tweet-eval-irony-nomic,tweet_eval_irony,nomic_embed_v1_5,48289a87964b683b7d3ae396764b43c3563f44c3,2026-12-12T11:43:24+00:00,complete,110,1.62,Intel(R) Xeon(R) CPU @ 2.20GHz,4,2,32.2,0,5.63,9,9

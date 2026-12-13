@@ -52,7 +52,8 @@ interpolated for the rest.
 Banking77 accounts for 8.4 h. The extraction share of Nomic was extrapolated from GTE.
 To redo the estimate: `scripts/calibrate.sh`. Avoid other workloads during a run and do not run two copies: time is one of the results.
 
-On Kaggle's free CPUs, expect about twice that time; see [kaggle/README.md](../kaggle/README.md).
+On Kaggle's free CPUs, expect about twice that time; see [kaggle/README.md](../kaggle/README.md). The final run took 61 notebook
+hours there, spread over 17 notebooks with at most five at a time.
 
 ## Tests
 

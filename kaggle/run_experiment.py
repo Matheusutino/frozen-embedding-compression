@@ -35,6 +35,8 @@ SETTINGS = {
     # Labels of Kaggle Secrets (never the values). None when not needed.
     "github_secret": None,  # only for a private repository
     "hf_secret": None,  # only for gated models
+    # Text that the CPU model must contain, e.g. "Xeon"; on another CPU the notebook stops at once.
+    "require_cpu": None,
 }
 SETTINGS.update(json.loads(os.environ.get("FEC_KAGGLE_SETTINGS", "{}")))
 
@@ -325,6 +327,11 @@ def pipeline(meta):
     meta["resources"] = machine = resources()
     say(json.dumps(machine, indent=2))
     checks["no_accelerator_device"] = not machine["accelerators"] and not machine["tpu_environment"]
+    wanted = SETTINGS["require_cpu"]
+    if wanted and wanted not in (machine["cpu"] or ""):
+        meta["wrong_cpu"] = True
+        say(f"CPU is {machine['cpu']}, not {wanted}: stopping before any work")
+        return
 
     hf_token = get_secret(SETTINGS["hf_secret"])
     hf = {"HF_TOKEN": hf_token} if hf_token else {}
@@ -409,7 +416,9 @@ def main():
             "planned", -1
         )
         passed = all(meta["checks"].values()) or not SETTINGS["verify"]
-        if meta["stage_failed"] or (complete and not passed):
+        if meta.get("wrong_cpu"):
+            meta["outcome"] = "wrong_cpu"
+        elif meta["stage_failed"] or (complete and not passed):
             meta["outcome"] = "failed"
         else:
             meta["outcome"] = "complete" if complete else "incomplete"
@@ -427,7 +436,7 @@ def main():
         say("\n" + text)
         export()
     say(f"OUTCOME {meta['outcome']}")
-    return int(meta["outcome"] == "failed")
+    return int(meta["outcome"] == "failed")  # wrong_cpu is a clean stop
 
 
 if __name__ == "__main__":
