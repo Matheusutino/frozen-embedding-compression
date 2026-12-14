@@ -35,6 +35,27 @@ Supervised UMAP 5.58, UMAP 6.84. The advantage of ANOVA grows with compression (
 Read [Limitations](limitations.md) before drawing conclusions, in particular the C grid. The local pilot that validated the
 pipeline is kept in `results/pilot/` and is not part of these results.
 
+## Figures
+
+`uv run --group figures python scripts/make_figures.py` writes vector PDFs to `results/figures/`, with the numbers behind them in
+`figure_stats.csv`. Each method has its own color and marker, except UMAP and Supervised UMAP, which share a color. Supervised
+methods use a solid line and a filled marker, unsupervised ones a dashed line and a hollow marker.
+
+| File | What it shows |
+|---|---|
+| `degradation_by_encoder.pdf` | RQ1: Macro-F1 change against the dimensions kept, one panel per encoder, 95% bootstrap bands over datasets |
+| `paired_supervised_vs_unsupervised.pdf` | RQ2: supervised minus unsupervised counterpart for each dataset × encoder pair, with wins |
+| `critical_difference.pdf` | RQ2: classic critical difference diagram (Demšar, 2006), one per compression level |
+| `rank_by_level.pdf` | RQ2: the same ranks in one panel, showing how each method moves between levels |
+| `heatmap_datasets_25.pdf` | RQ3: change at 25% kept for each dataset and method, datasets ordered by number of classes |
+| `degradation_by_dataset.pdf` | RQ3: one small panel per dataset |
+| `tradeoff_fit_time.pdf` | RQ4: quality against reducer fitting time, with the Pareto frontier |
+| `time_by_level.pdf` | RQ4: time per fold at 75%, 50% and 25% kept: reducer fitting, whole condition, and relative to 75% |
+| `c_grid_edge.pdf` | limitation: share of folds selecting the largest C, by method and level |
+
+The critical difference diagram uses the 30 dataset × encoder pairs as blocks. They share datasets, so the test is optimistic:
+read it as an ordering with rough uncertainty, not as a formal result.
+
 ## Metrics
 
 | Metric | Definition |

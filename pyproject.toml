@@ -23,6 +23,8 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.8"]
+# Figures for the paper: uv run --group figures python scripts/make_figures.py
+figures = ["matplotlib>=3.9"]
 
 [project.scripts]
 fec = "frozen_embedding_compression.cli:main"
