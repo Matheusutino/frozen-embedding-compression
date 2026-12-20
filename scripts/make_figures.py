@@ -1,12 +1,12 @@
 """Figures for the paper, as vector PDFs, from the versioned result tables.
 
-    uv run --group figures python scripts/make_figures.py [--out results/figures]
+    uv run --group figures python scripts/make_figures.py [--out results]
 
 Every figure reads results/tables/fold_results.csv (one row per condition and fold). Each method
 has its own color and marker, except UMAP and Supervised UMAP, which share a color. Supervised
 methods use a solid line and a filled marker, unsupervised ones a dashed line and a hollow marker,
-so the figures also read in grayscale and for color-blind readers. Statistics behind the figures
-are written to <out>/figure_stats.csv.
+so the figures also read in grayscale and for color-blind readers. Each figure goes to the
+folder of its research question, next to a CSV with the statistics it draws, if any.
 """
 
 import argparse
@@ -58,6 +58,17 @@ DATASET_LABEL = {
     "trec": "TREC",
     "isear": "ISEAR",
     "banking77": "Banking77",
+}
+FOLDER = {
+    "degradation_by_encoder": "rq1_compression",
+    "paired_supervised_vs_unsupervised": "rq2_supervision",
+    "critical_difference": "rq2_supervision",
+    "rank_by_level": "rq2_supervision",
+    "heatmap_datasets_25": "rq3_datasets_encoders",
+    "degradation_by_dataset": "rq3_datasets_encoders",
+    "tradeoff_fit_time": "rq4_cost",
+    "time_by_level": "rq4_cost",
+    "c_grid_edge": "sensitivity_c_grid",
 }
 SINGLE, DOUBLE = 3.35, 7.0  # column widths in inches
 
@@ -132,6 +143,13 @@ def bootstrap_ci(values, reps=5000, level=0.95):
     return np.quantile(means, [(1 - level) / 2, (1 + level) / 2])
 
 
+def save(fig, out, name):
+    folder = out / FOLDER[name]
+    folder.mkdir(parents=True, exist_ok=True)
+    fig.savefig(folder / f"{name}.pdf")
+    plt.close(fig)
+
+
 def kept(ratio):
     return f"{round(100 * ratio)}%"
 
@@ -148,7 +166,6 @@ def load(results):
             delta=("delta_macro_f1_pp", "mean"),
             f1=("macro_f1", "mean"),
             fit=("reducer_fit_seconds", "mean"),
-            edge=("C_at_grid_edge", "mean"),
             n_classes=("n_classes", "first"),
         )
         .reset_index()
@@ -177,7 +194,7 @@ def fig_degradation(cell, out, stats):
                 highs.append(high)
                 stats.append(
                     {
-                        "figure": "degradation",
+                        "figure": "degradation_by_encoder",
                         "encoder": encoder,
                         "method": method,
                         "ratio": ratio,
@@ -197,8 +214,7 @@ def fig_degradation(cell, out, stats):
     axes[0].set_ylabel("Macro-F1 change vs. original (pp)")
     fig.tight_layout(w_pad=1.2)
     legend_below(fig, handles(), ncol=7)
-    fig.savefig(out / "degradation_by_encoder.pdf")
-    plt.close(fig)
+    save(fig, out, "degradation_by_encoder")
 
 
 def fig_paired(cell, out, stats):
@@ -223,7 +239,7 @@ def fig_paired(cell, out, stats):
             wins, losses = int((d["diff"] > 0).sum()), int((d["diff"] < 0).sum())
             stats.append(
                 {
-                    "figure": "paired",
+                    "figure": "paired_supervised_vs_unsupervised",
                     "supervised": sup,
                     "unsupervised": uns,
                     "ratio": ratio,
@@ -247,8 +263,7 @@ def fig_paired(cell, out, stats):
              "bootstrap interval over datasets. Above each level: wins / pairs.",
              ha="center", fontsize=6.5, color=INK2)  # fmt: skip
     fig.tight_layout(w_pad=1.8)
-    fig.savefig(out / "paired_supervised_vs_unsupervised.pdf")
-    plt.close(fig)
+    save(fig, out, "paired_supervised_vs_unsupervised")
 
 
 def fig_heatmap(cell, out):
@@ -286,16 +301,18 @@ def fig_heatmap(cell, out):
     bar.outline.set_visible(False)
     bar.ax.tick_params(labelsize=6.5, length=2)
     ax.set_title("Datasets ordered by number of classes", loc="left", fontsize=7.5, color=INK2)
-    fig.savefig(out / "heatmap_datasets_25.pdf")
-    plt.close(fig)
+    save(fig, out, "heatmap_datasets_25")
 
 
 def nemenyi(cell, ratio):
-    """Average ranks (1 = best), Friedman test and Nemenyi CD over dataset x encoder blocks."""
+    """Average ranks (1 = best), Friedman test and Nemenyi CD.
+
+    Blocks are the datasets, with the Macro-F1 change averaged over the encoders. The dataset x
+    encoder pairs are not independent: using them as blocks would shrink the CD artificially.
+    """
     q_alpha = 2.949  # Nemenyi, alpha = 0.05, k = 7 (Demsar, 2006)
-    wide = cell[cell.ratio == ratio].pivot_table(
-        index=["dataset", "encoder"], columns="method", values="delta"
-    )[METHODS]
+    wide = cell[cell.ratio == ratio].pivot_table(index="dataset", columns="method", values="delta")
+    wide = wide[METHODS].round(10)  # ties must not be broken by floating-point noise
     k, n = len(METHODS), len(wide)
     ranks = wide.rank(axis=1, ascending=False).mean().sort_values()
     chi2, p = friedmanchisquare(*[wide[m] for m in METHODS])
@@ -312,16 +329,11 @@ def cliques(ranks, cd):
     return [(items[a][1], items[b][1]) for a, b in groups]
 
 
-def p_label(p):
-    return "p < 0.001" if p < 0.001 else f"p = {p:.3f}"
-
-
 def fig_critical_difference(cell, out, stats):
     """Classic critical difference diagrams (Demsar, 2006), one per compression level.
 
-    Methods joined by a bar do not differ (Nemenyi, alpha = 0.05). Blocks are the 30 dataset x
-    encoder pairs; they share datasets, so the test is optimistic and the figure shows the
-    ordering with rough uncertainty rather than a formal claim.
+    Methods joined by a bar do not differ (Nemenyi, alpha = 0.05). Blocks are the 10
+    datasets (see `nemenyi`).
     """
     k = len(METHODS)
     fig, axes = plt.subplots(3, 1, figsize=(SINGLE + 0.15, 4.0))
@@ -367,8 +379,7 @@ def fig_critical_difference(cell, out, stats):
                     if not left else f"{rank:.2f}  {STYLE[method][0]}",
                     ha="right" if left else "left", va="center", fontsize=8)  # fmt: skip
     fig.subplots_adjust(hspace=0.08, left=0, right=1, top=1, bottom=0)
-    fig.savefig(out / "critical_difference.pdf")
-    plt.close(fig)
+    save(fig, out, "critical_difference")
 
 
 def fig_rank_by_level(cell, out):
@@ -408,10 +419,9 @@ def fig_rank_by_level(cell, out):
     fig.tight_layout()
     legend_below(fig, handles(), ncol=4)
     fig.text(0.5, -0.2, "Gray bars: groups not significantly different (Nemenyi, α = 0.05, "
-             "30 dataset × encoder pairs).", ha="center", va="top", fontsize=6.8,
+             "10 datasets, mean over encoders).", ha="center", va="top", fontsize=6.8,
              color=INK2)  # fmt: skip
-    fig.savefig(out / "rank_by_level.pdf")
-    plt.close(fig)
+    save(fig, out, "rank_by_level")
 
 
 def fig_time_by_level(folds, out):
@@ -456,8 +466,7 @@ def fig_time_by_level(folds, out):
              "(Intel Xeon 2.20 GHz, 1 thread). Whole condition: reducer fitting, C search, final "
              "classifier and prediction.", ha="center", va="top", fontsize=6.5,
              color=INK2)  # fmt: skip
-    fig.savefig(out / "time_by_level.pdf")
-    plt.close(fig)
+    save(fig, out, "time_by_level")
 
 
 def fig_tradeoff(cell, out):
@@ -493,8 +502,7 @@ def fig_tradeoff(cell, out):
     fig.tight_layout()
     pareto = Line2D([], [], color=INK2, linewidth=0.8, label="Pareto frontier")
     legend_below(fig, [*handles(), pareto], ncol=4)
-    fig.savefig(out / "tradeoff_fit_time.pdf")
-    plt.close(fig)
+    save(fig, out, "tradeoff_fit_time")
 
 
 def fig_per_dataset(cell, out):
@@ -519,13 +527,13 @@ def fig_per_dataset(cell, out):
         ax.set_ylabel("Δ Macro-F1 (pp)")
     fig.tight_layout(h_pad=1.0, w_pad=0.6)
     legend_below(fig, handles(), ncol=7)
-    fig.savefig(out / "degradation_by_dataset.pdf")
-    plt.close(fig)
+    save(fig, out, "degradation_by_dataset")
 
 
 def fig_c_edge(folds, out):
     """Share of folds whose selected C is the largest in the grid, method x level."""
-    share = 100 * folds.groupby(["method", "ratio"]).C_at_grid_edge.mean().unstack()
+    largest = folds.selected_C == folds.selected_C.max()
+    share = 100 * largest.groupby([folds.method, folds.ratio]).mean().unstack()
     rows = ["original", *METHODS]
     share = share.reindex(rows)[[1.0, *RATIOS]]
     cmap = LinearSegmentedColormap.from_list("seq", ["#f4f9ff", "#9dc8f7", "#257de0", "#0e3d7e"])
@@ -550,18 +558,16 @@ def fig_c_edge(folds, out):
     bar.set_label("Folds selecting C = 10 (%)", fontsize=7)
     bar.outline.set_visible(False)
     bar.ax.tick_params(labelsize=6.5, length=2)
-    fig.savefig(out / "c_grid_edge.pdf")
-    plt.close(fig)
+    save(fig, out, "c_grid_edge")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--results", type=Path, default=None, help="results directory")
-    parser.add_argument("--out", type=Path, default=None, help="default: <results>/figures")
+    parser.add_argument("--out", type=Path, default=None, help="default: the results directory")
     args = parser.parse_args()
     results = args.results or load_config()["paths"]["results"]
-    out = args.out or results / "figures"
-    out.mkdir(parents=True, exist_ok=True)
+    out = args.out or results
     setup()
     folds, cell = load(results)
     expected = 10 * 3 * 22 * 5
@@ -577,9 +583,11 @@ def main():
     fig_per_dataset(cell, out)
     fig_c_edge(folds, out)
     fig_time_by_level(folds, out)
-    pd.DataFrame(stats).to_csv(out / "figure_stats.csv", index=False)
-    for path in sorted(out.glob("*.pdf")):
-        print(path)
+    for name, rows in pd.DataFrame(stats).groupby("figure"):
+        table = rows.drop(columns="figure").dropna(axis=1, how="all")
+        table.to_csv(out / FOLDER[name] / f"{name}.csv", index=False)
+    for name, folder in FOLDER.items():
+        print(out / folder / f"{name}.pdf")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Mean Macro-F1 change (percentage points) against the original embedding, over 10 datasets. $^{*}$: the level differs from the original embedding (Friedman test over Original, 75\%, 50\% and 25\%, followed by Nemenyi, $\alpha = 0.05$, $\mathrm{CD} = 1.48$). $^{\dagger}$: Friedman test not significant for that method and encoder, so no post-hoc test.}
+\label{tab:vs-original}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Granite Small R2} & \multicolumn{3}{c}{GTE ModernBERT} & \multicolumn{3}{c}{Nomic Embed v1.5} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method & 75\% & 50\% & 25\% & 75\% & 50\% & 25\% & 75\% & 50\% & 25\% \\
+\midrule
+PCA & $-0.21$ & $-0.68$ & $-1.41^{*}$ & $-0.02$ & $-0.11$ & $-0.64^{*}$ & $0.02^{\dagger}$ & $-0.09^{\dagger}$ & $-0.20^{\dagger}$ \\
+PLS & $0.00^{\dagger}$ & $0.00^{\dagger}$ & $-0.01^{\dagger}$ & $-0.96^{\dagger}$ & $-1.00^{\dagger}$ & $-1.05^{\dagger}$ & $-0.76^{\dagger}$ & $-0.77^{\dagger}$ & $-0.67^{\dagger}$ \\
+ANOVA & $-0.47$ & $-1.55^{*}$ & $-4.28^{*}$ & $-0.52$ & $-1.20^{*}$ & $-2.92^{*}$ & $-0.14$ & $-0.60$ & $-2.02^{*}$ \\
+Gaussian RP & $-1.44$ & $-2.99^{*}$ & $-6.48^{*}$ & $-0.82$ & $-1.24^{*}$ & $-3.27^{*}$ & $-0.60$ & $-0.66$ & $-2.43^{*}$ \\
+Random FS & $-0.98$ & $-2.62^{*}$ & $-7.68^{*}$ & $-0.39$ & $-1.45^{*}$ & $-4.09^{*}$ & $-0.45$ & $-0.94$ & $-3.06^{*}$ \\
+Supervised UMAP & $-4.61^{*}$ & $-4.42^{*}$ & $-4.61^{*}$ & $-6.67^{*}$ & $-6.66^{*}$ & $-6.56^{*}$ & $-5.00^{*}$ & $-4.97^{*}$ & $-5.01^{*}$ \\
+UMAP & $-11.90^{*}$ & $-11.92^{*}$ & $-12.27^{*}$ & $-13.57^{*}$ & $-13.38^{*}$ & $-13.41^{*}$ & $-12.52^{*}$ & $-12.46^{*}$ & $-12.60^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

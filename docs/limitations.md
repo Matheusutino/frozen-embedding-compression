@@ -17,7 +17,8 @@ A diagnostic run **on the inner validation set only** (`scripts/diagnose_c_grid.
 
 Original would also gain 1.4 pp. With GTE the effect is smaller (up to 1.6 pp), and on Climate Detection there is no consistent
 pattern. Under the specified grid, part of the disadvantage of feature selection comes from regularization rather than from lost
-information. The grid was kept; `C_at_grid_edge` flags the affected cases. Full table: `results/calibration/c_grid_diagnostic.csv`.
+information. The grid was kept; `C_at_grid_edge` flags folds at either end of the grid. Share by
+method: [sensitivity_c_grid](../results/sensitivity_c_grid/README.md). Full table: `results/calibration/c_grid_diagnostic.csv`.
 
 ## 2. UMAP is sensitive to minimal numerical differences
 
@@ -62,6 +63,8 @@ better separated than those it will see at test time. This is a property of the 
   between reducers.
 
 **Statistics and timing**
+- With 10 datasets the tests have limited power. A method that shows no detected difference from Original, or from another
+  method, has not been shown to be equivalent to it.
 - The five folds share training data, so their standard deviation underestimates the real uncertainty.
 - Times are comparable only on the same machine. Each record stores the CPU model in `cpu`.
 - The `peak_ram_gb` of some Kaggle runs (about 25 GB) counts memory outside the notebook. The container's own peak,

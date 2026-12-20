@@ -72,8 +72,21 @@ def average_ranks(summary, n_reducers):
     return pd.concat([out.reset_index().astype({"ratio": object}), overall.reset_index()])
 
 
+def holm(p):
+    """Holm step-down adjusted p-values. NaN entries are not tests and stay NaN."""
+    p = np.asarray(p, dtype=float)
+    out, tests, running = np.full(len(p), np.nan), np.flatnonzero(~np.isnan(p)), 0.0
+    for rank, i in enumerate(tests[np.argsort(p[tests])]):
+        running = max(running, (len(tests) - rank) * p[i])
+        out[i] = min(1.0, running)
+    return out
+
+
 def paired_comparisons(summary):
-    """Supervised minus unsupervised counterpart, paired by dataset x encoder x ratio."""
+    """Supervised minus unsupervised counterpart, paired by dataset x encoder x ratio.
+
+    Holm correction: over the pair x level tests, and separately over the pooled ("all") tests.
+    """
     f1 = summary.pivot_table(index=[*BLOCK, "ratio"], columns="method", values="macro_f1_mean")
     rows = []
     for a, b in PAIRS:
@@ -98,7 +111,11 @@ def paired_comparisons(summary):
                     "wilcoxon_p_datasets": wilcoxon(per_dataset).pvalue if testable else np.nan,
                 }
             )
-    return pd.DataFrame(rows)
+    out = pd.DataFrame(rows)
+    if len(out):
+        pooled = out["ratio"].astype(str) == "all"
+        out["wilcoxon_p_holm"] = out.groupby(pooled)["wilcoxon_p_datasets"].transform(holm)
+    return out
 
 
 def pareto(df, quality, cost):
@@ -138,7 +155,8 @@ def load_predictions(cfg):
 
 
 def aggregate(cfg):
-    out = cfg["paths"]["results"] / "tables"
+    results = cfg["paths"]["results"]
+    out = results / "tables"
     records, search = load_records(cfg)
     folds = add_relative(records)
     summary = summarize(folds)
@@ -156,7 +174,7 @@ def aggregate(cfg):
     by = ["method", "family", "ratio"]
     reducers = summary[summary["method"] != "original"]
     ranks = average_ranks(summary, len(cfg["methods"]) - 1)
-    write_csv(out / "average_rank.csv", ranks)
+    write_csv(results / "rq2_supervision" / "average_rank.csv", ranks)
 
     def perf(keys):
         g = reducers.groupby(keys, sort=False)
@@ -165,10 +183,10 @@ def aggregate(cfg):
         table["n_blocks"] = g.size()
         return table.reset_index()
 
-    write_csv(out / "rq1_compression.csv", perf(by))
-    write_csv(out / "rq2_paired_comparisons.csv", paired_comparisons(summary))
-    write_csv(out / "rq3_by_dataset.csv", perf(["dataset", *by]))
-    write_csv(out / "rq3_by_encoder.csv", perf(["encoder", *by]))
+    write_csv(results / "rq1_compression" / "compression.csv", perf(by))
+    write_csv(results / "rq2_supervision" / "paired_comparisons.csv", paired_comparisons(summary))
+    write_csv(results / "rq3_datasets_encoders" / "by_dataset.csv", perf(["dataset", *by]))
+    write_csv(results / "rq3_datasets_encoders" / "by_encoder.csv", perf(["encoder", *by]))
 
     cost = [
         "reducer_fit_seconds_mean",
@@ -183,6 +201,6 @@ def aggregate(cfg):
     rq4 = summary.groupby(by, sort=False)[quality + cost].mean().reset_index()
     rq4["pareto_downstream_time"] = pareto(rq4, quality[0], "downstream_ms_per_1k_mean")
     rq4["pareto_fit_time"] = pareto(rq4, quality[0], "reducer_fit_seconds_mean")
-    write_csv(out / "rq4_tradeoff.csv", rq4)
+    write_csv(results / "rq4_cost" / "tradeoff.csv", rq4)
     log.info("%d fold results -> %s", len(folds), out)
     return folds, summary

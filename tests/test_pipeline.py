@@ -99,7 +99,7 @@ def test_aggregation(bench):
     got = summary.query("dataset == 'd1' and method == 'pca' and ratio == 0.5").iloc[0]
     assert got["macro_f1_std"] == pytest.approx(np.std(group["macro_f1"], ddof=1))
 
-    ranks = pd.read_csv(bench["paths"]["results"] / "tables" / "average_rank.csv")
+    ranks = pd.read_csv(bench["paths"]["results"] / "rq2_supervision" / "average_rank.csv")
     assert ranks.groupby("ratio")["average_rank"].mean().to_numpy() == pytest.approx(2.5)
     predictions = pd.read_parquet(bench["paths"]["results"] / "tables" / "predictions.parquet")
     per_condition = predictions.groupby(["dataset", "method", "ratio"])["example_id"]
@@ -142,3 +142,8 @@ def test_storage_option_moves_every_path(tmp_path):
     cfg = load_config(storage=tmp_path, encoder_threads=3)
     assert {p.parent for p in cfg["paths"].values()} == {tmp_path}
     assert cfg["threads"]["encoder"] == 3
+
+
+def test_holm_adjusts_and_ignores_missing_tests():
+    adjusted = aggregate.holm([0.01, np.nan, 0.04, 0.03])
+    np.testing.assert_allclose(adjusted, [0.03, np.nan, 0.06, 0.06])

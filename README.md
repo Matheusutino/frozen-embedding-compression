@@ -13,9 +13,9 @@ compressed to 75%, 50% or 25% of their dimensions?
 | Evaluation | Logistic regression, stratified 5-fold with inner validation, Macro-F1 |
 | Total | 10 × 3 × 22 conditions × 5 folds = 3,300 evaluations, CPU only |
 
-**Status:** complete. All 3,300 evaluations ran on Kaggle CPUs of a single type. PCA preserves the most information at every
-compression level. Labels help where the unsupervised counterpart is weak (ANOVA over random selection, Supervised UMAP over UMAP),
-but PLS does not beat PCA. See [Results](docs/results.md).
+**Status:** complete. All 3,300 evaluations ran on Kaggle CPUs of a single type. PCA and PLS
+preserve the most Macro-F1, with no detected difference between them. Labels help ANOVA over random selection and Supervised UMAP
+over UMAP. See [Results](docs/results.md) for the summary and [results/](results/README.md) for the analysis by question.
 
 ## Quick start
 
@@ -34,7 +34,8 @@ scripts/run_full.sh       # full benchmark; can be interrupted and resumed
 | [Methodology](docs/methodology.md) | splits, encoders, reducers, classifier, time and storage measurement |
 | [Datasets](docs/datasets.md) | sources, preprocessing and statistics |
 | [Execution](docs/execution.md) | CLI, resuming, estimated cost and tests |
-| [Results](docs/results.md) | output files, metrics and the tables behind each research question |
+| [Results](docs/results.md) | main findings, metrics and statistical tests |
+| [Analysis by question](results/README.md) | figures, tables and their reading, one folder per research question |
 | [Kaggle](kaggle/README.md) | remote execution on free CPUs |
 | [Limitations](docs/limitations.md) | problems found and cautions for interpretation |
 
@@ -43,11 +44,11 @@ scripts/run_full.sh       # full benchmark; can be interrupted and resumed
 ```
 configs/   the single benchmark configuration
 src/       the frozen_embedding_compression package
-scripts/   pilot, full run, cost estimate and diagnostics
+scripts/   pilot, full run, cost estimate, diagnostics, figures and tests
 tests/     automated tests
 docs/      documentation
 kaggle/    remote execution on Kaggle
 data/      datasets (not versioned)
 cache/     embeddings (not versioned)
-results/   tables, splits, statistics and logs
+results/   analysis by research question, tables, splits and logs
 ```

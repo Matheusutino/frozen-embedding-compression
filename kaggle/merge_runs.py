@@ -30,7 +30,13 @@ TABLES = {
     "results/models/embedding_extraction.csv": ["dataset", "encoder"],
 }
 # Rebuilt from the records or specific to one session.
-SKIP = ("results/tables/", "results/environment/", "results/logs/", "fec_storage.json")
+SKIP = (
+    "results/tables/",
+    "results/rq",
+    "results/environment/",
+    "results/logs/",
+    "fec_storage.json",
+)
 
 
 def main(source, target):
